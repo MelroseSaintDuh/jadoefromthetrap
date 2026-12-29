@@ -5,7 +5,7 @@ import { PageIntro } from "@/components/site/PageIntro";
 import { JsonLd } from "@/components/site/JsonLd";
 import { ArrowRightIcon, ArrowUpRightIcon } from "@/components/ui/Icons";
 import { FEATURES } from "@data/releases";
-import { COLLABORATORS, CREW_CREDITS } from "@data/collaborations";
+import { COLLABORATORS, CREW_CREDITS, PRODUCTION_CREDITS } from "@data/collaborations";
 import { getVideo } from "@data/videos";
 import { buildPageMetadata } from "@/lib/seo";
 import { breadcrumbJsonLd, featureAlbumJsonLd } from "@/lib/jsonld";
@@ -15,7 +15,7 @@ export const metadata: Metadata = buildPageMetadata({
   path: "/collaborations",
   title: "Collaborations — Featured appearances and crew credits",
   description:
-    "JadoeFromTheTrap collaborations with Cache Capri, Lil Kurr, BuggUp, CelNoLackin, HBK Dinero, SMYKEENO and Vic Taur, plus the directors and videographers credited on her official videos.",
+    "JadoeFromTheTrap collaborations with Cache Capri, Lil Kurr, BuggUp, CelNoLackin, HBK Dinero, SMYKEENO and Vic Taur, plus the directors, videographers and the producer and engineer credits published on Shazam.",
 });
 
 export default function CollaborationsPage() {
@@ -35,7 +35,7 @@ export default function CollaborationsPage() {
         kicker="Collaborations"
         title={<>Who she <em>works with.</em></>}
         lead="Featured artists and guest verses, with the release and video behind each one. A collaboration here means a credit on a released song or official video. It does not imply management, label ownership or any other affiliation."
-        meta={[`${COLLABORATORS.length} collaborators`, `${FEATURES.length} featured appearances`, "Credits from Apple Music & YouTube"]}
+        meta={[`${COLLABORATORS.length} collaborators`, `${FEATURES.length} featured appearances`, "Credits from Apple Music, Shazam & YouTube"]}
         line="Collaborations"
       />
 
@@ -136,11 +136,41 @@ export default function CollaborationsPage() {
               </div>
             ))}
           </div>
+          {PRODUCTION_CREDITS.length > 0 && (
+            <>
+              <div className="section-head" style={{ marginTop: "clamp(44px,5vw,72px)" }}>
+                <div>
+                  <p className="index mono"><span>+</span> On the records</p>
+                  <h2 className="display section-title" style={{ fontSize: "clamp(2rem,4vw,3.8rem)" }}>Producer &amp; engineer credits</h2>
+                </div>
+              </div>
+              <div className="crew-list">
+                {PRODUCTION_CREDITS.map((c) => (
+                  <div key={`${c.releaseSlug}-${c.role}-${c.name}`} className="crew-row">
+                    <strong>{c.name}</strong>
+                    <span className="mono">{c.role}</span>
+                    <p>
+                      “{c.releaseTitle}”{c.detail ? ` — ${c.detail}` : ""}. Credit shown on the {c.sourceLabel} song page.
+                    </p>
+                    <div className="collab-item__links">
+                      <Link href={`/music/${c.releaseSlug}`} className="text-link">
+                        Release <ArrowRightIcon width={12} height={12} />
+                      </Link>
+                      <a href={c.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-link">
+                        Source <ArrowUpRightIcon width={12} height={12} />
+                      </a>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </>
+          )}
           <div className="note-box">
             <span className="mono">Credit policy</span>
             <p>
-              Names appear here only when a public release page or the official video itself carries the credit. Producers, engineers and
-              songwriters are not listed because no public credit was found for them.
+              Names appear here only when a public release page, a streaming song page or the official video itself carries the credit.
+              These three producer and engineer credits are the ones published on Shazam, which carries Apple Music credits. No other
+              producer or engineer credit was found, and songwriter credits are not reproduced here.
             </p>
           </div>
         </div>

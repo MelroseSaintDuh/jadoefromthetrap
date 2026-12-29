@@ -11,6 +11,7 @@ import { VIDEOS_NEWEST_FIRST, LATEST_VIDEO, getVideo, videoThumbnail, VIDEO_CATE
 import { NEWS } from "@data/news";
 import { STATS } from "@data/career";
 import { SITE } from "@data/site";
+import { UPCOMING_SHOW } from "@data/shows";
 import { buildPageMetadata } from "@/lib/seo";
 import { musicGroupJsonLd } from "@/lib/jsonld";
 import { formatDate, formatYear } from "@/lib/format";
@@ -250,6 +251,13 @@ export default function HomePage() {
             <h2 id="book-title" className="display home-book__title">Book<br />Jadoe.</h2>
           </Reveal>
           <Reveal className="home-book__side" delay={0.08}>
+            {UPCOMING_SHOW && (
+              <Link href="/news" className="home-book__show">
+                <span className="mono"><i className="dot" aria-hidden="true" /> Upcoming show · {formatDate(UPCOMING_SHOW.date)} · {UPCOMING_SHOW.city}</span>
+                <strong>{UPCOMING_SHOW.title} — {UPCOMING_SHOW.billing.toLowerCase()}</strong>
+                <span className="home-book__show-link">Details in News <ArrowRightIcon width={15} height={15} /></span>
+              </Link>
+            )}
             <p className="home-book__lead">Shows. Features. Brand work. Interviews. Press. Send one clear message and it reaches the inbox that handles it.</p>
             <ul className="home-book__cats">
               {["Live shows", "Feature verses", "Brand campaigns", "Interviews", "Press requests", "Music collaborations"].map((c, i) => (

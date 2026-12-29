@@ -4,9 +4,10 @@
  */
 
 import { FEATURES, RELEASES } from "./releases";
+import { SHOWS } from "./shows";
 import { VIDEOS } from "./videos";
 
-export type TimelineKind = "release" | "video" | "feature" | "interview";
+export type TimelineKind = "release" | "video" | "feature" | "interview" | "show";
 
 export interface TimelineEvent {
   id: string;
@@ -65,6 +66,19 @@ for (const f of FEATURES) {
   });
 }
 
+for (const s of SHOWS) {
+  events.push({
+    id: `show-${s.slug}`,
+    date: s.date,
+    year: Number(s.date.slice(0, 4)),
+    kind: "show",
+    title: s.title,
+    description: `${s.summary} Announced ${s.announcedLabel}.`,
+    sourceLabel: s.sourceLabel,
+    sourceUrl: s.sourceUrl,
+  });
+}
+
 export const TIMELINE: TimelineEvent[] = events.sort((a, b) => a.date.localeCompare(b.date));
 
 export const TIMELINE_YEARS: number[] = Array.from(new Set(TIMELINE.map((e) => e.year))).sort(
@@ -82,6 +96,7 @@ export const STATS = {
   freestyles: RELEASES.filter((r) => r.kind === "Freestyle").length,
   featureAppearances: FEATURES.length,
   videos: VIDEOS.length,
+  shows: SHOWS.length,
   officialChannelVideos: VIDEOS.filter((v) => v.channel === "JadoeFromTheTrap").length,
   interviews: VIDEOS.filter((v) => v.category === "interview").length,
   firstYear: Number(RELEASES[0].releaseDate.slice(0, 4)),

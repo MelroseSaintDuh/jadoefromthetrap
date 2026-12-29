@@ -69,8 +69,9 @@ export default function MusicPage() {
           <div className="note-box">
             <span className="mono">How this list is kept</span>
             <p>
-              Each release links to its Apple Music page. Spotify is listed only where the album page was verified. Writers, producers and
-              session players are not shown because no public source credits them.
+              Each release links to its Apple Music page. Spotify is listed only where the album page was verified. Producer and engineer
+              credits appear where a public source carries them: three releases, from Shazam song pages. No other production, writing or
+              session credits were found.
             </p>
           </div>
         </div>

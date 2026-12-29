@@ -94,6 +94,16 @@ export default async function ReleasePage({ params }: Params) {
                 <div><dt>Main artist</dt><dd>JadoeFromTheTrap</dd></div>
                 {release.features.length > 0 && <div><dt>Featured artist{release.features.length > 1 ? "s" : ""}</dt><dd>{release.features.join(", ")}</dd></div>}
                 <div><dt>Label credit</dt><dd>{release.label.replace(/^℗\s*/, "")}</dd></div>
+                {release.credits?.map((c) => (
+                  <div key={`${c.role}-${c.name}`}>
+                    <dt>{c.role}</dt>
+                    <dd>
+                      {c.name}
+                      {c.detail ? ` — ${c.detail}` : ""} ·{" "}
+                      <a href={c.sourceUrl} target="_blank" rel="noopener noreferrer">{c.sourceLabel} credit ↗</a>
+                    </dd>
+                  </div>
+                ))}
                 <div>
                   <dt>Source</dt>
                   <dd><a href={release.sourceUrl} target="_blank" rel="noopener noreferrer">Apple Music release page ↗</a></dd>

@@ -19,6 +19,17 @@ export interface ReleaseLink {
   url: string;
 }
 
+export interface ReleaseCredit {
+  /** Role as printed on the source, for example "Engineer" or "Producer". */
+  role: string;
+  /** Name as printed. Songwriter legal names are never reproduced on this site. */
+  name: string;
+  /** Optional extra detail printed on the same source page. */
+  detail?: string;
+  sourceLabel: string;
+  sourceUrl: string;
+}
+
 export interface Release {
   slug: string;
   /** Title as shown on the release. */
@@ -38,6 +49,8 @@ export interface Release {
   sourceUrl: string;
   /** Matching video entry slug in data/videos.ts, when an official video exists. */
   videoSlug?: string;
+  /** Producer / engineer credits published on Shazam (from Apple Music credits). */
+  credits?: ReleaseCredit[];
   /** One factual line used on cards and in metadata. */
   summary: string;
   /** Highlighted on the home page and music page. */
@@ -163,8 +176,16 @@ export const RELEASES: Release[] = [
     ],
     sourceUrl: apple(1789853803),
     videoSlug: "ceo",
+    credits: [
+      {
+        role: "Engineer",
+        name: "Moe",
+        sourceLabel: "Shazam",
+        sourceUrl: "https://www.shazam.com/en-us/song/1789853804/ceo",
+      },
+    ],
     featured: true,
-    summary: "Single and official music video, both released 7 January 2025. The video is credited to EliShotEm717.",
+    summary: "Single and official music video, both released 7 January 2025. The video is credited to EliShotEm717. Shazam lists Moe as engineer.",
   },
   {
     slug: "bring-yo-friends",
@@ -180,7 +201,15 @@ export const RELEASES: Release[] = [
     links: [{ platform: "Apple Music", url: apple(1805065044) }],
     sourceUrl: apple(1805065044),
     videoSlug: "bring-yo-friend",
-    summary: "Single with Lil Kurr. The official \"Bring Yo Friend\" video arrived on 21 March 2025.",
+    credits: [
+      {
+        role: "Producer",
+        name: "M.A.R Producer (M.A.R)",
+        sourceLabel: "Shazam",
+        sourceUrl: "https://www.shazam.com/song/1805065045/bring-yo-friends-feat-lil-kurr",
+      },
+    ],
+    summary: "Single with Lil Kurr. The official \"Bring Yo Friend\" video arrived on 21 March 2025. Shazam lists M.A.R Producer (M.A.R) as producer.",
   },
   {
     slug: "shot-o-clock",
@@ -302,8 +331,17 @@ export const RELEASES: Release[] = [
     ],
     sourceUrl: apple(6773107191),
     videoSlug: "okay-mic-performance",
+    credits: [
+      {
+        role: "Production & Engineering",
+        name: "Almighty Almighty",
+        detail: "Also credited as producer and on bass drum",
+        sourceLabel: "Shazam",
+        sourceUrl: "https://www.shazam.com/en-us/song/6773107192/okay",
+      },
+    ],
     featured: true,
-    summary: "Single released 23 May 2026. An Okay! mic performance was published on the official YouTube channel on 13 May 2026.",
+    summary: "Single released 23 May 2026. An Okay! mic performance was published on the official YouTube channel on 13 May 2026. Shazam lists Almighty Almighty for production and engineering, and on bass drum.",
   },
   {
     slug: "band-4-band",

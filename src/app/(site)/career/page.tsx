@@ -12,7 +12,7 @@ export const metadata: Metadata = buildPageMetadata({
   path: "/career",
   title: "Career — Timeline of releases, videos and features",
   description:
-    "The public record of JadoeFromTheTrap: a dated timeline of every release, official video, featured appearance and interview from 2022 to 2026, each linked to its source.",
+    "The public record of JadoeFromTheTrap: a dated timeline of every release, official video, featured appearance, interview and live show from 2022 to 2027, each linked to its source.",
 });
 
 const KIND_LABEL: Record<TimelineKind, string> = {
@@ -20,7 +20,10 @@ const KIND_LABEL: Record<TimelineKind, string> = {
   video: "Video",
   feature: "Feature",
   interview: "Interview",
+  show: "Live show",
 };
+
+const timelineEndYear = Math.max(STATS.latestYear, TIMELINE_YEARS[0] ?? STATS.latestYear);
 
 export default function CareerPage() {
   return (
@@ -38,7 +41,7 @@ export default function CareerPage() {
         index="04"
         kicker="Career"
         title={<>The <em>record</em> so far.</>}
-        lead={`A dated timeline built from the releases, videos, features and interviews that are publicly documented. ${TIMELINE.length} sourced entries from ${STATS.firstYear} to ${STATS.latestYear}. Nothing here is estimated: every entry links to the page it came from.`}
+        lead={`A dated timeline built from the releases, videos, features, interviews and shows that are publicly documented. ${TIMELINE.length} sourced entries from ${STATS.firstYear} to ${timelineEndYear}. Nothing here is estimated: every entry links to the page it came from.`}
         meta={[`${STATS.ownReleases} own releases`, `${STATS.videos} videos`, `${STATS.featureAppearances} featured appearances`, "Fully sourced"]}
         line="Career timeline"
       />
@@ -47,7 +50,7 @@ export default function CareerPage() {
         <div className="wrap">
           <nav className="year-jump" aria-label="Jump to year">
             {TIMELINE_YEARS.map((y) => (
-              <a key={y} href={`#year-${y}`}>{y} · {timelineForYear(y).length} entries</a>
+              <a key={y} href={`#year-${y}`}>{y} · {timelineForYear(y).length} {timelineForYear(y).length === 1 ? "entry" : "entries"}</a>
             ))}
           </nav>
 
@@ -55,7 +58,7 @@ export default function CareerPage() {
             <div key={year} id={`year-${year}`} className="year-block">
               <div className="year-title">
                 <h2>{year}</h2>
-                <span>{timelineForYear(year).length} sourced entries</span>
+                <span>{timelineForYear(year).length} sourced {timelineForYear(year).length === 1 ? "entry" : "entries"}</span>
               </div>
               <ol className="timeline">
                 {timelineForYear(year).map((e) => (
@@ -83,8 +86,9 @@ export default function CareerPage() {
           <div className="note-box">
             <span className="mono">What is not on this timeline</span>
             <p>
-              Live shows, chart positions, sales figures and awards are not listed because no public source for them was found. If a
-              date or credit is missing from a public source, it is missing here too.
+              Live shows are listed only when a dated public post announces them; the 2027 entry comes from one Instagram post and is
+              not a confirmed booking. Chart positions, sales figures and awards are not listed because no public source for them was
+              found. If a date or credit is missing from a public source, it is missing here too.
             </p>
           </div>
         </div>

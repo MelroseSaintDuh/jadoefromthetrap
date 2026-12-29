@@ -188,7 +188,7 @@ export function ContactFallback({ mailto }: { mailto: string | null }) {
           <p className="mono">Opens your email app with a pre-filled subject line.</p>
         </>
       ) : (
-        <p>The inbox address has not been published here yet. Use the official social accounts in the meantime.</p>
+        <p>The site form inbox has not been set up here yet. For features and bookings, use the contact listed on this page; other inquiries can go to the official accounts on the Socials page.</p>
       )}
     </div>
   );

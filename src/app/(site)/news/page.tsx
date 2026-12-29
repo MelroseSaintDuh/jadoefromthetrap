@@ -12,7 +12,7 @@ export const metadata: Metadata = buildPageMetadata({
   path: "/news",
   title: "News — Release announcements and career updates",
   description:
-    "Dated JadoeFromTheTrap news: single releases, official videos, featured appearances and interviews, each linked to the official source.",
+    "Dated JadoeFromTheTrap news: single releases, official videos, featured appearances, interviews and announced shows, each linked to the official source.",
 });
 
 export default function NewsPage() {
@@ -30,7 +30,7 @@ export default function NewsPage() {
         index="08"
         kicker="News"
         title={<>Release <em>wire.</em></>}
-        lead="Every dated update in one list: new singles, official videos, featured appearances and published interviews. Each entry links to the release page on this site and to the source that documents it."
+        lead="Every dated update in one list: new singles, official videos, featured appearances, published interviews and announced shows. Each entry links to the release page on this site and to the source that documents it."
         meta={[`${NEWS.length} entries`, `Years ${NEWS_YEARS[NEWS_YEARS.length - 1]}–${NEWS_YEARS[0]}`, "Sources linked on each item"]}
         line="News wire"
       />

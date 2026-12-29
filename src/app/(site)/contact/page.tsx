@@ -1,11 +1,15 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { PageIntro } from "@/components/site/PageIntro";
 import { ContactForm, ContactFallback } from "@/components/site/ContactForm";
 import { JsonLd } from "@/components/site/JsonLd";
-import { CONTACT_TOPICS } from "@data/site";
+import { ArrowUpRightIcon, MailIcon } from "@/components/ui/Icons";
+import { BOOKING_CONTACT, CONTACT_TOPICS } from "@data/site";
+import { UPCOMING_SHOW } from "@data/shows";
 import { contactConfig } from "@/lib/email";
 import { buildPageMetadata } from "@/lib/seo";
 import { breadcrumbJsonLd } from "@/lib/jsonld";
+import { formatDate } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
 
@@ -13,7 +17,7 @@ export const metadata: Metadata = buildPageMetadata({
   path: "/contact",
   title: "Contact — Booking, business, press and collaborations",
   description:
-    "Contact JadoeFromTheTrap about bookings, business, press and music collaborations. The message form validates input, blocks spam and sends to the configured inbox.",
+    "Contact JadoeFromTheTrap about bookings, business, press and music collaborations. Features and bookings contact from her Instagram bio, plus a message form that validates input and blocks spam.",
 });
 
 const TOPIC_COPY: Record<string, string> = {
@@ -52,14 +56,36 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
         index="09"
         kicker="Contact"
         title={<>Send the <em>brief.</em></>}
-        lead="Booking, business, press and music collaboration inquiries go through one desk. Choose the topic, include the details that matter and send. Messages are delivered to the configured inbox; nothing is agreed until you get a reply."
-        meta={["Booking", "Business", "Press", "Collaboration"]}
+        lead="For features and bookings, her own Instagram bio lists a direct contact below. For business, press and music collaborations, choose a topic, include the details that matter and send. Messages are delivered to the configured inbox; nothing is agreed until you get a reply."
+        meta={[BOOKING_CONTACT.label, "Business", "Press", "Collaboration"]}
         line="Contact"
       />
 
       <section className="chapter chapter--chalk chapter--tight" aria-labelledby="contact-form-title">
         <div className="wrap contact-layout">
           <div>
+            <div className="contact-direct">
+              <span className="mono"><i className="dot" aria-hidden="true" /> Public contact · from her Instagram bio</span>
+              <h2>{BOOKING_CONTACT.label}</h2>
+              <p>
+                Her own Instagram bio lists this contact for features and bookings: Instagram{" "}
+                <strong>{BOOKING_CONTACT.instagramHandle}</strong> or email <strong>{BOOKING_CONTACT.email}</strong>.
+              </p>
+              <div className="contact-direct__links">
+                <a href={BOOKING_CONTACT.instagramUrl} target="_blank" rel="noopener noreferrer" className="btn btn--gold btn--big">
+                  Instagram {BOOKING_CONTACT.instagramHandle} <ArrowUpRightIcon width={16} height={16} />
+                </a>
+                <a href={`mailto:${BOOKING_CONTACT.email}`} className="btn btn--crimson btn--big">
+                  <MailIcon width={16} height={16} /> {BOOKING_CONTACT.email}
+                </a>
+              </div>
+              {UPCOMING_SHOW && (
+                <p className="contact-direct__show mono">
+                  <i className="dot" aria-hidden="true" /> Upcoming show · {formatDate(UPCOMING_SHOW.date)} · {UPCOMING_SHOW.city} —{" "}
+                  <Link href="/news">details in News</Link>
+                </p>
+              )}
+            </div>
             <div className="section-head" style={{ marginBottom: 22 }}>
               <div>
                 <p className="index mono"><span>01</span> What to send</p>
@@ -102,8 +128,8 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
               </div>
             )}
             <p className="mono contact-form__note" style={{ marginTop: 16 }}>
-              The email address shown here is the site&apos;s configured contact inbox, not a personal address. The form uses a honeypot field and a
-              timing check to block automated spam.
+              The form uses a honeypot field and a timing check to block automated spam. For features and bookings, use the contact her
+              Instagram bio lists above.
             </p>
           </div>
         </div>

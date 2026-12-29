@@ -22,6 +22,11 @@ const ALLOWED_BLOCKED = [
   { host: "beatport.com", statuses: [403, 429] },
   { host: "instagram.com", statuses: [429] },
   { host: "music.amazon.com", statuses: [429] },
+  // Threads rate-limits scripted requests. Shazam answers automated requests
+  // from data-centre addresses with 405. Both pages load in a browser.
+  { host: "threads.com", statuses: [429] },
+  { host: "threads.net", statuses: [429] },
+  { host: "shazam.com", statuses: [403, 405, 429] },
 ];
 
 function isAllowedBlocked(url, status) {

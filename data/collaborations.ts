@@ -1,8 +1,11 @@
 /**
- * Verified collaborators and featured appearances.
- * Only credits shown on Apple Music releases or official video titles are listed.
+ * Verified collaborators, featured appearances and crew credits.
+ * Only credits shown on Apple Music releases, Shazam song pages (which carry
+ * Apple Music credits) or official video titles are listed.
  * Collaborations do not imply management, label ownership or any other affiliation.
  */
+
+import { RELEASES } from "./releases";
 
 export interface CollabItem {
   title: string;
@@ -163,6 +166,32 @@ export interface CrewCredit {
   videoSlug: string;
   sourceUrl: string;
 }
+
+/**
+ * Producer and engineer credits, derived from data/releases.ts so the detail
+ * pages and this list stay one record. Songwriter legal names are not copied.
+ */
+export interface ProductionCredit {
+  name: string;
+  role: string;
+  detail?: string;
+  releaseSlug: string;
+  releaseTitle: string;
+  sourceLabel: string;
+  sourceUrl: string;
+}
+
+export const PRODUCTION_CREDITS: ProductionCredit[] = RELEASES.flatMap((r) =>
+  (r.credits ?? []).map((c) => ({
+    name: c.name,
+    role: c.role,
+    detail: c.detail,
+    releaseSlug: r.slug,
+    releaseTitle: r.title,
+    sourceLabel: c.sourceLabel,
+    sourceUrl: c.sourceUrl,
+  })),
+);
 
 export const CREW_CREDITS: CrewCredit[] = [
   {

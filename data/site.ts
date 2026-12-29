@@ -87,9 +87,16 @@ export const SOCIALS: SocialAccount[] = [
     platform: "Instagram",
     handle: "@jadoefromthetrap_",
     url: "https://www.instagram.com/jadoefromthetrap_/",
-    note: "Photos, clips and release posts. The bio describes the account as TRAAAAP.",
+    note: "Display name TRAAAAP, category Artist. About 17.9K followers and 80 posts (seen 29 December 2026). Pinned posts include the full “Okay!” mic performance and the TracksondaTrack episode 720 performance. The bio also lists the features and bookings contact and links Threads.",
     sourceUrl: "https://www.instagram.com/jadoefromthetrap_/",
     primary: true,
+  },
+  {
+    platform: "Threads",
+    handle: "@jadoefromthetrap_",
+    url: "https://www.threads.com/@jadoefromthetrap_",
+    note: "Linked from her Instagram bio.",
+    sourceUrl: "https://www.instagram.com/jadoefromthetrap_/",
   },
   {
     platform: "YouTube",
@@ -138,6 +145,19 @@ export const SOCIALS: SocialAccount[] = [
     sourceUrl: "https://www.beatport.com/label/fromthetrap-ent-untitledexport-records/403700/tracks",
   },
 ];
+
+/**
+ * Public features and bookings contact listed in her own Instagram bio
+ * (seen 29 December 2026): "Features & bookings contact @kapodasmacker or
+ * email: JadoeTrap00@gmail.com".
+ */
+export const BOOKING_CONTACT = {
+  label: "Features & bookings",
+  instagramHandle: "@kapodasmacker",
+  instagramUrl: "https://www.instagram.com/kapodasmacker/",
+  email: "JadoeTrap00@gmail.com",
+  sourceUrl: "https://www.instagram.com/jadoefromthetrap_/",
+} as const;
 
 export const CONTACT_TOPICS = [
   { value: "booking", label: "Booking / live show" },
