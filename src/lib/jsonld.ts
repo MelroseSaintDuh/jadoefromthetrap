@@ -18,6 +18,7 @@ export function musicGroupJsonLd(): Json {
     description: SITE.description,
     genre: ["Hip-Hop", "Rap"],
     image: `${getSiteUrl()}/opengraph-image`,
+    logo: absoluteUrl("/icon-512.png"),
     sameAs: SOCIALS.map((s) => s.url),
   };
 }
@@ -93,6 +94,7 @@ export function videoObjectJsonLd(video: VideoItem): Json {
       "@type": "Organization",
       name: video.channel,
       url: video.channelUrl,
+      logo: absoluteUrl("/icon-512.png"),
     },
     about: { "@type": "MusicGroup", name: SITE.name },
   };

@@ -176,11 +176,7 @@ ul, ol { margin: 0; padding: 0; }
   display: flex; align-items: center; gap: 16px;
 }
 .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--chalk-text); flex: none; }
-.brand__mark {
-  display: flex; flex-direction: column; align-items: center; justify-content: center; width: 46px; height: 42px;
-  background: var(--crimson); border: 2px solid var(--chalk-text); color: #fff;
-  font-family: var(--font-display); font-size: 19px; line-height: 0.9; letter-spacing: 0.01em;
-}
+.brand__mark { display: block; width: 44px; height: 44px; flex: none; color: var(--crimson); }
 .brand__text { display: flex; flex-direction: column; line-height: 1.1; }
 .brand__text strong { font-weight: 700; font-size: 14.5px; letter-spacing: 0.01em; }
 .brand__text .mono { font-size: 8.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--chalk-muted); margin-top: 3px; }

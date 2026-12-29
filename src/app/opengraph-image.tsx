@@ -1,4 +1,7 @@
 import { ImageResponse } from "next/og";
+import { brandMarkSvg } from "@/lib/brand";
+
+const MARK_SRC = `data:image/svg+xml;base64,${Buffer.from(brandMarkSvg()).toString("base64")}`;
 
 export const alt = "JadoeFromTheTrap — official website";
 export const size = { width: 1200, height: 630 };
@@ -22,7 +25,10 @@ export default function OpengraphImage() {
         }}
       >
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: 21, letterSpacing: 4 }}>
-          <span style={{ color: "#f2b33d" }}>HIP-HOP · SINCE 2022</span>
+          <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
+            <img src={MARK_SRC} width={72} height={72} alt="" />
+            <span style={{ color: "#f2b33d" }}>HIP-HOP · SINCE 2022</span>
+          </div>
           <span style={{ color: "#a6a6b0" }}>OFFICIAL WEBSITE</span>
         </div>
         <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between" }}>

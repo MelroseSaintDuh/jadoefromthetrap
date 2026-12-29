@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { NAV, SOCIALS } from "@data/site";
 import { cn } from "@/lib/format";
 import { ArrowUpRightIcon, CloseIcon } from "@/components/ui/Icons";
+import { BrandMark } from "@/components/ui/BrandMark";
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -50,7 +51,7 @@ export function SiteHeader() {
     <header className={cn("site-header", solid && "is-solid", open && "is-open")}>
       <div className="site-header__inner">
         <Link href="/" className="brand" aria-label="JadoeFromTheTrap — home">
-          <span className="brand__mark" aria-hidden="true">J</span>
+          <BrandMark className="brand__mark" />
           <span className="brand__text">
             <strong>JadoeFromTheTrap</strong>
             <span className="mono">Hip-hop · Since 2022</span>

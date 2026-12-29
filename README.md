@@ -22,6 +22,7 @@ Next.js (App Router) + TypeScript + plain CSS site for the hip-hop artist JadoeF
 | `/contact` | Public features and bookings contact from her Instagram bio, plus the contact form (Resend) with validation, honeypot and timing check; mailto fallback when the inbox is not configured |
 | `/socials` | Official accounts and streaming profiles, plus the public features and bookings contact |
 | `/sitemap.xml`, `/robots.txt`, `/opengraph-image` | Generated SEO routes |
+| `/favicon.ico`, `/icon.svg`, `/icon-192.png`, `/icon-512.png`, `/apple-touch-icon.png`, `/manifest.webmanifest` | Brand mark icons and web app manifest (`public/`) |
 | `/api/health` | Configuration status, no secrets |
 | `/api/contact` | `POST` contact endpoint |
 
@@ -62,6 +63,17 @@ The Home hero plays **BAND 4 BAND** (`8uQlaYU3_Gk`, from `getVideo("band-4-band"
 - **Cover fit, no controls:** the 16:9 iframe is scaled with container query units so it always fills the hero with no letterbox bars, ignores pointer events, and has no sound control. Captions are unloaded on ready.
 - **Readable type:** when the video plays, `hero--video` adds a stronger left-to-right scrim on top of the base gradient. Measured against frames across the video, the hero text passes WCAG AA (kicker and small labels at 4.5:1 or more, the display headline at 3:1 or more).
 - **Fallback:** before load and in reduced motion, the hero shows the poster image (plus the existing still slides/static copy). The headline, buttons and Upcoming show line are unchanged.
+
+## Brand mark and icons
+
+The logo is a custom monogram drawn for JadoeFromTheTrap: an interlocked **JF** crest in one red (CEO crimson `#d8232a`) with no gradients or thin strokes. The left stem and two arms draw the **F**; the right stem and foot draw the **J**. Both share the top bar and lock into one hard-edged shape, with cut top-left and bottom-right corners.
+
+- **Shape source:** `BRAND_MARK_PATH` in `src/lib/brand.ts` (64x64 grid). The header renders it inline through `src/components/ui/BrandMark.tsx` (`.brand__mark` in `src/app/globals.css`, 44px square, `currentColor`). The footer uses its text wordmark only.
+- **Contrast:** crimson on night black `#0b0b0d` is 3.93:1 (passes the 3:1 graphical minimum for the header and icons); crimson on chalk `#f5f3ef` is 4.52:1.
+- **Files:** `public/favicon.ico` (16, 32 and 48 px), `public/icon.svg` (crimson mark on a night square), `public/icon-192.png`, `public/icon-512.png`, `public/icon-maskable-512.png` (mark inside the safe zone), `public/apple-touch-icon.png` (180 px, solid night background with safe padding) and `public/manifest.webmanifest`. They are linked from `src/app/layout.tsx`.
+- **Share and structured data:** the mark is drawn into `src/app/opengraph-image.tsx`, and `src/lib/jsonld.ts` uses `/icon-512.png` as the `logo` for the `MusicGroup` and the publisher `Organization`.
+
+If the shape changes, update `BRAND_MARK_PATH` and re-export the raster icons and `public/icon.svg` from the same path.
 
 ## Contact form and environment variables
 
