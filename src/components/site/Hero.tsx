@@ -182,76 +182,28 @@ export function Hero({ slides, kicker, latestRelease, latestVideo, backgroundVid
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
     >
-      <motion.div className="hero__stage" style={reduce ? undefined : { y: stageY }}>
-        {safeSlides.map((s, i) => (
-          <div key={`${s.image}-${i}`} className={cn("hero__slide", i === index && "is-active")} aria-hidden={i !== index}>
-            {s.image && (
-              <Image
-                src={s.image}
-                alt={i === index ? s.alt : ""}
-                fill
-                priority={i === 0}
-                fetchPriority={i === 0 ? "high" : "auto"}
-                sizes="100vw"
-                className="hero__img"
-              />
-            )}
-          </div>
-        ))}
-        {backgroundVideo && (
-          <div className="hero__video" aria-hidden="true">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={backgroundVideo.poster} alt="" className="hero__video-poster" decoding="async" />
-            {loadVideo && reduce === false && videoSrc && (
-              <div className={cn("hero__video-frame", videoPlaying && "is-playing")}>
-                <iframe
-                  ref={iframeRef}
-                  src={videoSrc}
-                  title={`${backgroundVideo.title} music video background`}
-                  tabIndex={-1}
-                  allow="autoplay; encrypted-media; picture-in-picture"
-                  referrerPolicy="strict-origin-when-cross-origin"
-                  onLoad={() => {
-                    sendVideoListening();
-                    hideVideoCaptions();
-                    if (inView && tabVisible && reduce === false) {
-                      sendVideoCommand("mute");
-                      sendVideoCommand("playVideo");
-                    }
-                  }}
-                />
-              </div>
-            )}
-          </div>
-        )}
-        <div className="hero__scrim" aria-hidden="true" />
-      </motion.div>
-
-      <div className="hero__bug mono"><i className="dot pulse" aria-hidden="true" /> New single <span>·</span> {latestRelease ? latestRelease.title.replace(/\s*\(feat\..*\)$/i, "") : "Stay In Ya Lane"}</div>
-      <p className="hero__rail mono" aria-hidden="true"><span>Hip-hop</span><span>Since 2022</span><span>Official site</span></p>
-
-      <div className="hero__content">
-        <motion.p
-          className="hero__kicker mono"
-          initial={reduce ? false : { opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1], delay: 0.05 }}
-        >
-          <span className="dot" aria-hidden="true" /> {kicker}
-        </motion.p>
-        <h1 className="hero__title">
-          <span className="hero__line">
-            <motion.span
-              className="hero__word"
-              initial={reduce ? false : { y: "108%" }}
-              animate={{ y: "0%" }}
-              transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1], delay: 0.12 }}
-            >
-              JADOE
-            </motion.span>
-          </span>
-          <span className="hero__line hero__line--two">
-            <span className="hero__line" style={{ overflow: "hidden" }}>
+      <div className="hero__grid">
+        <div className="hero__content">
+          <motion.p
+            className="hero__kicker mono"
+            initial={reduce ? false : { opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1], delay: 0.05 }}
+          >
+            <span className="dot" aria-hidden="true" /> {kicker}
+          </motion.p>
+          <h1 className="hero__title">
+            <span className="hero__line">
+              <motion.span
+                className="hero__word"
+                initial={reduce ? false : { y: "108%" }}
+                animate={{ y: "0%" }}
+                transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1], delay: 0.12 }}
+              >
+                JADOE
+              </motion.span>
+            </span>
+            <span className="hero__line hero__line--two">
               <motion.span
                 className="hero__word hero__word--outline"
                 initial={reduce ? false : { y: "108%" }}
@@ -261,72 +213,126 @@ export function Hero({ slides, kicker, latestRelease, latestVideo, backgroundVid
                 FROMTHETRAP<span className="hero__word-dot">.</span>
               </motion.span>
             </span>
-            <motion.span
-              className="hero__tag"
-              initial={reduce ? false : { opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: 0.7 }}
-            >
-              <span className="mono">Singles. Videos. Features.</span>
-              <span className="mono">On the record since 2022.</span>
-            </motion.span>
-          </span>
-        </h1>
+          </h1>
+          <motion.p
+            className="hero__tag"
+            initial={reduce ? false : { opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: 0.7 }}
+          >
+            <span className="mono">Singles. Videos. Features.</span>
+            <span className="mono">On the record since 2022.</span>
+          </motion.p>
 
-        <motion.div
-          className="hero__lower"
-          initial={reduce ? false : { opacity: 0, y: 22 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.82 }}
-        >
-          <div className="hero__still" key={index}>
-            <span className="mono">Still {String(index + 1).padStart(2, "0")} / {String(safeSlides.length).padStart(2, "0")} — {active.kicker}</span>
-            <p>{active.line}</p>
-          </div>
-          <div className="hero__actions">
-            {latestRelease && (
-              <PlayTrackButton
-                slug={latestRelease.slug}
-                className="btn btn--gold play-btn"
-                label={`Play latest: ${latestRelease.title.replace(/\s*\(feat\..*\)$/i, "")}`}
-              />
-            )}
-            {latestRelease && (
-              <Link href={`/music/${latestRelease.slug}`} className="btn btn--ghost-light">
-                New release <ArrowRightIcon width={15} height={15} />
+          <motion.div
+            className="hero__lower"
+            initial={reduce ? false : { opacity: 0, y: 22 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.82 }}
+          >
+            <div className="hero__still" key={index}>
+              <span className="mono">Still {String(index + 1).padStart(2, "0")} / {String(safeSlides.length).padStart(2, "0")} — {active.kicker}</span>
+              <p>{active.line}</p>
+            </div>
+            <div className="hero__actions">
+              {latestRelease && (
+                <PlayTrackButton
+                  slug={latestRelease.slug}
+                  className="btn btn--gold play-btn"
+                  label={`Play latest: ${latestRelease.title.replace(/\s*\(feat\..*\)$/i, "")}`}
+                />
+              )}
+              {latestRelease && (
+                <Link href={`/music/${latestRelease.slug}`} className="btn btn--ghost-light">
+                  New release <ArrowRightIcon width={15} height={15} />
+                </Link>
+              )}
+              {latestVideo && (
+                <Link href={`/videos/${latestVideo.slug}`} className="btn btn--ghost-light">
+                  Watch the video <ArrowUpRightIcon width={15} height={15} />
+                </Link>
+              )}
+              <Link href="/contact" className="hero__text-link">
+                Book Jadoe <ArrowRightIcon width={18} height={18} />
               </Link>
-            )}
-            {latestVideo && (
-              <Link href={`/videos/${latestVideo.slug}`} className="btn btn--ghost-light">
-                Watch the video <ArrowUpRightIcon width={15} height={15} />
-              </Link>
-            )}
-            <Link href="/contact" className="hero__text-link">
-              Book Jadoe <ArrowRightIcon width={18} height={18} />
-            </Link>
-          </div>
-        </motion.div>
-      </div>
-
-      {safeSlides.length > 1 && (
-        <div className="hero__dots" role="tablist" aria-label="Hero stills">
-          {safeSlides.map((s, i) => (
-            <button
-              key={i}
-              type="button"
-              role="tab"
-              aria-selected={i === index}
-              aria-label={`Show still ${String(i + 1).padStart(2, "0")}: ${s.kicker}`}
-              className={cn("hero__dot", i === index && "is-active")}
-              onClick={() => setIndex(i)}
-            >
-              <span className="mono">{String(i + 1).padStart(2, "0")}</span>
-              <i aria-hidden="true" />
-            </button>
-          ))}
+            </div>
+          </motion.div>
         </div>
-      )}
-      <div className="hero__scroll mono" aria-hidden="true">Scroll <span /></div>
+
+        <div className="hero__media">
+          <div className="hero__frame">
+            <motion.div className="hero__stage" style={reduce ? undefined : { y: stageY }}>
+              {safeSlides.map((s, i) => (
+                <div key={`${s.image}-${i}`} className={cn("hero__slide", i === index && "is-active")} aria-hidden={i !== index}>
+                  {s.image && (
+                    <Image
+                      src={s.image}
+                      alt={i === index ? s.alt : ""}
+                      fill
+                      priority={i === 0}
+                      fetchPriority={i === 0 ? "high" : "auto"}
+                      sizes="(max-width: 960px) 92vw, 42vw"
+                      className="hero__img"
+                    />
+                  )}
+                </div>
+              ))}
+              {backgroundVideo && (
+                <div className="hero__video" aria-hidden="true">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={backgroundVideo.poster} alt="" className="hero__video-poster" decoding="async" />
+                  {loadVideo && reduce === false && videoSrc && (
+                    <div className={cn("hero__video-frame", videoPlaying && "is-playing")}>
+                      <iframe
+                        ref={iframeRef}
+                        src={videoSrc}
+                        title={`${backgroundVideo.title} music video background`}
+                        tabIndex={-1}
+                        allow="autoplay; encrypted-media; picture-in-picture"
+                        referrerPolicy="strict-origin-when-cross-origin"
+                        onLoad={() => {
+                          sendVideoListening();
+                          hideVideoCaptions();
+                          if (inView && tabVisible && reduce === false) {
+                            sendVideoCommand("mute");
+                            sendVideoCommand("playVideo");
+                          }
+                        }}
+                      />
+                    </div>
+                  )}
+                </div>
+              )}
+              <div className="hero__scrim" aria-hidden="true" />
+            </motion.div>
+
+            {safeSlides.length > 1 && (
+              <div className="hero__dots" role="tablist" aria-label="Hero stills">
+                {safeSlides.map((s, i) => (
+                  <button
+                    key={i}
+                    type="button"
+                    role="tab"
+                    aria-selected={i === index}
+                    aria-label={`Show still ${String(i + 1).padStart(2, "0")}: ${s.kicker}`}
+                    className={cn("hero__dot", i === index && "is-active")}
+                    onClick={() => setIndex(i)}
+                  >
+                    <span className="mono">{String(i + 1).padStart(2, "0")}</span>
+                    <i aria-hidden="true" />
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <div className="hero__meta">
+            <div className="hero__bug mono"><i className="dot pulse" aria-hidden="true" /> New single <span>·</span> {latestRelease ? latestRelease.title.replace(/\s*\(feat\..*\)$/i, "") : "Stay In Ya Lane"}</div>
+            <p className="hero__rail mono" aria-hidden="true"><span>Hip-hop</span><span>Since 2022</span><span>Official site</span></p>
+            <div className="hero__scroll mono" aria-hidden="true">Scroll <span /></div>
+          </div>
+        </div>
+      </div>
     </section>
   );
 }

@@ -1,24 +1,24 @@
 /* JadoeFromTheTrap — official website design system
    Palette and type attitude come from her own cover art and video stills:
-   night black, CEO crimson, money gold, ocean teal and club light.
+   vinyl black, warm paper, CEO crimson and money gold.
    Tokens live here and nowhere else. */
 
 :root {
   --ink: #0b0b0d;
   --ink-2: #15151a;
   --ink-3: #23232b;
-  --chalk: #e8e9e6;
-  --chalk-2: #d2d5d0;
-  --chalk-3: #f4f4f1;
+  --chalk: #f2e9da;
+  --chalk-2: #e6d8c3;
+  --chalk-3: #fcf7ee;
   --crimson: #d8232a;
   --crimson-deep: #b3171e;
   --crimson-bright: #ff3b3f;
   --gold: #f2b33d;
   --gold-bright: #ffc95c;
   --teal: #1fa39b;
-  --chalk-text: #f5f3ef;
-  --chalk-muted: #a6a6b0;
-  --ink-muted: #565660;
+  --chalk-text: #fbf4e8;
+  --chalk-muted: #bdb2a2;
+  --ink-muted: #5b5248;
   --danger: #b42318;
   --font-display: var(--ff-display), "Arial Black", Impact, "Helvetica Neue", sans-serif;
   --font-body: var(--ff-body), "Helvetica Neue", Arial, sans-serif;

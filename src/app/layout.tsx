@@ -3,6 +3,7 @@ import { Bowlby_One, Instrument_Sans, DM_Mono } from "next/font/google";
 import { SITE } from "@data/site";
 import { getSiteUrl } from "@/lib/format";
 import "./globals.css";
+import "./redesign.css";
 
 const display = Bowlby_One({ weight: "400", subsets: ["latin"], variable: "--ff-display", display: "swap" });
 const body = Instrument_Sans({ subsets: ["latin"], variable: "--ff-body", display: "swap" });

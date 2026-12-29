@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { FOOTER_EXPLORE, SITE, SOCIALS } from "@data/site";
 import { Reveal } from "./Reveal";
+import { BrandMark } from "@/components/ui/BrandMark";
 
 export function SiteFooter() {
   const year = new Date().getFullYear();
@@ -9,6 +10,7 @@ export function SiteFooter() {
       <div className="site-footer__inner">
         <div className="site-footer__top">
           <Reveal className="site-footer__brand">
+            <BrandMark className="site-footer__crest" />
             <span className="mono site-footer__kicker"><i className="dot" aria-hidden="true" /> From the trap</span>
             <p className="site-footer__wordmark">JADOE<br />FROMTHETRAP<span>.</span></p>
             <p className="site-footer__line">{SITE.tagline}</p>
