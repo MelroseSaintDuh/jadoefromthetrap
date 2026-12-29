@@ -1,0 +1,100 @@
+# JadoeFromTheTrap — Official Website
+
+Next.js (App Router) + TypeScript + plain CSS site for the hip-hop artist JadoeFromTheTrap. It follows the design architecture of the MelroseMade artist site template (typed content, a token-based design system, a fixed channel bar, full-bleed hero, rule-led listings, YouTube facades, accessible forms) with Jadoe's own palette, cover art, photography (official video stills) and copy.
+
+- **Repo:** MelroseSaintDuh/jadoefromthetrap
+- **Production:** https://jadoefromthetrap.vercel.app (Vercel team `saints-work`)
+
+## Routes
+
+| Route | What it is |
+| --- | --- |
+| `/` | Home: hero stills, artist identity, latest single, catalogue preview, video archive preview, career milestones, booking CTA |
+| `/music` | Full discography from `data/releases.ts` with filters by year / collaborations / freestyles and search |
+| `/music/[slug]` | Release page: cover art, verified facts (date, label credit, duration, featured artists), Apple Music embed, listening links, matching video |
+| `/videos` | Video archive from `data/videos.ts` with category filters and search; YouTube facades load only on click |
+| `/videos/[slug]` | Video page with the YouTube embed, exact title, credits, channel and related links |
+| `/career` | Dated career timeline generated from releases, videos and features |
+| `/collaborations` | Featured appearances (HBK Dinero, Vic Taur), collaborators (Cache Capri, Lil Kurr, BuggUp, CelNoLackin, SMYKEENO) and crew credits |
+| `/gallery` | Official cover art, official video thumbnails and interview stills, each credited and linked to source |
+| `/about` | Biography written only from verified public records, plus a fact sheet |
+| `/news` | Dated news list generated from releases, videos, features and interviews, each linked to source |
+| `/contact` | Contact form (Resend) with validation, honeypot and timing check; mailto fallback when the inbox is not configured |
+| `/socials` | Verified official accounts and streaming profiles |
+| `/sitemap.xml`, `/robots.txt`, `/opengraph-image` | Generated SEO routes |
+| `/api/health` | Configuration status, no secrets |
+| `/api/contact` | `POST` contact endpoint |
+
+## Edit the content
+
+All content lives in typed files under `data/`. Components never hard-code releases, videos, credits or news.
+
+| File | Holds |
+| --- | --- |
+| `data/site.ts` | Name, navigation, social accounts, contact topics, SEO defaults |
+| `data/releases.ts` | `RELEASES` (own singles) and `FEATURES` (featured appearances). Add a new release here. |
+| `data/videos.ts` | `VIDEOS` (music videos, visualizer, mic performance, official audio, interviews). Add a new video here. |
+| `data/collaborations.ts` | `COLLABORATORS` and `CREW_CREDITS` |
+| `data/gallery.ts` | Gallery derived from releases, features and videos |
+| `data/news.ts` | News derived from releases, videos and features |
+| `data/career.ts` | Timeline derived from releases, videos and features + `STATS` |
+| `data/gallery.ts` | Artwork and thumbnail records with credits |
+
+News, career timeline, gallery and stats are **derived** from the release/video/feature records, so adding one row to `data/releases.ts` or `data/videos.ts` updates Music, Videos, Career, News, Gallery, Home and the sitemap together.
+
+Cover art and thumbnails are hotlinked from Apple Music (`is1-ssl.mzstatic.com`) and YouTube (`i.ytimg.com`), allowed in `next.config.ts`. If an image is unavailable, a card still shows its title, metadata and links; no stock or generated portrait is used.
+
+## Contact form and environment variables
+
+Set these in Vercel (Project → Settings → Environment Variables) and in `.env.local` for local work. See `.env.example`.
+
+| Variable | What it does |
+| --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | Canonical base URL for metadata, sitemap, robots and JSON-LD. On Vercel the production URL is used automatically when unset. |
+| `RESEND_API_KEY` | Resend API key. **Required for the form to send.** Without it the contact page shows a mailto fallback instead of the form. |
+| `CONTACT_TO_EMAIL` | Inbox that receives inquiries. Also shown as the mailto fallback when email is not configured. |
+| `CONTACT_FROM_EMAIL` | Verified Resend sender. Defaults to `JadoeFromTheTrap Website <onboarding@resend.dev>`. Use an address on a Resend-verified domain in production. |
+
+The endpoint validates with Zod (422 + field errors), rejects malformed JSON (400), silently accepts honeypot hits without sending, refuses submissions faster than two seconds (422), rate limits each IP to 5 messages per 10 minutes (429), returns 503 when the inbox is not configured and 502 when Resend rejects the message. It never reports success unless Resend accepted the message.
+
+Test it locally:
+
+```bash
+curl -s -X POST http://localhost:3000/api/contact \
+  -H 'Content-Type: application/json' \
+  -d '{"name":"Test User","email":"test@example.com","topic":"press","message":"This is a validation test message.","website":"","form_started_at":"'$(( $(date +%s%3N) - 5000 ))''"}'
+```
+
+## Design system
+
+Tokens live only in `src/app/globals.css`. The palette comes from the artist's own public material: night black `#0b0b0d`, CEO crimson `#d8232a`, money gold `#f2b33d`, ocean teal `#1fa39b`, cool chalk `#e8e9e6`. Fonts: Bowlby One (display), Instrument Sans (body), DM Mono (data), loaded with `next/font`.
+
+- Fixed channel bar that turns solid on scroll; full-screen index menu under 1180px.
+- Full-bleed hero stage with official video stills, staggered wordmark and reduced-motion support.
+- Rules, square artwork and tape-label tags; no gradients on text or surfaces, no marquees, no pill cards.
+- Every image has alt text; focus states are visible on both dark and light sections; headings are ordered and each page has one `<h1>`.
+- Video and audio embeds load only after explicit user action (detail pages embed on purpose so the player is in the HTML).
+
+## Checks
+
+```bash
+npm run typecheck
+npm run lint
+npm run build
+npm run start -- -p 3000 &        # then:
+npm run check:links               # opens every sitemap route + every external link/asset in the HTML
+```
+
+`scripts/check-links.mjs` checks all sitemap routes and the machine routes, extracts every external `a[href]`, `img[src]` and `iframe[src]` from the rendered HTML and verifies each one resolves. Bot-protected hosts (Beatport 403) are reported as notes, not failures.
+
+## SEO
+
+Per-page `title`, `description`, canonical URL, Open Graph and Twitter cards via `buildPageMetadata` in `src/lib/seo.ts`. JSON-LD (`MusicGroup`, `MusicAlbum`/`MusicRecording`, `VideoObject`, `BreadcrumbList`) via `src/lib/jsonld.ts`. `sitemap.xml` and `robots.txt` are generated in `src/app/sitemap.ts` and `src/app/robots.ts`; the Open Graph image is generated in `src/app/opengraph-image.tsx`.
+
+## Sources and content policy
+
+- **Releases:** Apple Music / iTunes public catalogue for artist `1634685371` (release dates, durations, label credits, artwork, track IDs). Spotify links only where the album page was verified. The 2026 singles "Exotic", "Doing Enough" and "Stay In Ya Lane" carry the copyright line "FROMTHETRAP Ent // Untitledexport Records"; earlier singles credit "4117098 Records DK".
+- **Featured appearances:** "Show me dat (feat. SMYKEENO & JadoeFromTheTrap)" by Vic Taur, album *Upcoming Industry Plant* (10 Nov 2025); "Presidental (feat. JadoeFromTheTrap)" by HBK Dinero, album *Better Days* (25 Sep 2026).
+- **Videos:** the official YouTube channel `UCYMatSXnTOMF8XRYM3qM4NA` (RSS feed dates), plus the publishing channels for "Trap Back Open" (7ViewsBOSSWALD), "Presidental" (HBK Dinero), official audio (JadoeFromTheTrap - Topic) and two interviews (4x4 Productions). Credits are taken from the exact titles and stated descriptions.
+- **Not verified, therefore not included:** a standalone official video for "TRAP SEASON"; "Stand On It", "Princess Diana Freestyle" and "Do It" as streaming singles; producer credits; live shows, chart positions, sales or awards; hometown or personal history; an official TikTok, X or Genius account; any statement of management or label ownership. See the final report for the full list.
+- Collaborations are credits on songs or videos only and do not imply management, label ownership or professional affiliation.
