@@ -79,6 +79,20 @@ export default function AboutPage() {
               song or video and nothing more: this site makes no claim about management, label ownership or business affiliation.
             </p>
 
+            <aside className="about-note" aria-label="Note about a published interview">
+              <span className="mono">Note</span>
+              <p>In a 2026 4x4 Productions interview she spoke about making music while battling cancer.</p>
+              <p className="about-note__links">
+                <a href="https://www.youtube.com/watch?v=8voovb-HBvs" target="_blank" rel="noopener noreferrer">
+                  Interview on YouTube <ArrowUpRightIcon width={13} height={13} />
+                </a>
+                <a href="https://www.instagram.com/4x4shotthat/reel/DcuK0lAxzD_/" target="_blank" rel="noopener noreferrer">
+                  Instagram post by @4x4shotthat <ArrowUpRightIcon width={13} height={13} />
+                </a>
+                <Link href="/videos/interview-cancer">Interview entry on Videos</Link>
+              </p>
+            </aside>
+
             <div className="home-story__actions" style={{ marginTop: 24 }}>
               <Link href="/career" className="btn btn--ink">Career timeline <ArrowRightIcon width={16} height={16} /></Link>
               <Link href="/music" className="btn btn--ghost-ink">Full discography</Link>
