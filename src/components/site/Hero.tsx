@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { cn } from "@/lib/format";
 import { ArrowRightIcon, ArrowUpRightIcon } from "@/components/ui/Icons";
@@ -20,14 +20,21 @@ interface HeroProps {
   kicker: string;
   latestRelease?: { slug: string; title: string; year: string } | null;
   latestVideo?: { slug: string; title: string } | null;
+  /** Official music video from her own channel, played muted behind the hero. */
+  backgroundVideo?: { id: string; title: string; poster: string } | null;
 }
 
-export function Hero({ slides, kicker, latestRelease, latestVideo }: HeroProps) {
+export function Hero({ slides, kicker, latestRelease, latestVideo, backgroundVideo }: HeroProps) {
   const safeSlides = slides.length > 0 ? slides : [{ image: "", alt: "", kicker: "JadoeFromTheTrap", line: kicker }];
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const reduce = useReducedMotion();
   const ref = useRef<HTMLElement | null>(null);
+  const iframeRef = useRef<HTMLIFrameElement | null>(null);
+  const [loadVideo, setLoadVideo] = useState(false);
+  const [inView, setInView] = useState(true);
+  const [tabVisible, setTabVisible] = useState(true);
+  const [videoPlaying, setVideoPlaying] = useState(false);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const stageY = useTransform(scrollYProgress, [0, 1], ["0%", "14%"]);
 
@@ -37,12 +44,138 @@ export function Hero({ slides, kicker, latestRelease, latestVideo }: HeroProps) 
     return () => window.clearInterval(id);
   }, [reduce, paused, safeSlides.length]);
 
+  // Background video: load the embed only after the page has settled. Skip it
+  // for reduced motion and for visitors who turn on data saving.
+  useEffect(() => {
+    if (reduce !== false || !backgroundVideo) return;
+    const nav = navigator as Navigator & { connection?: { saveData?: boolean } };
+    if (nav.connection?.saveData) return;
+    let cancelled = false;
+    const start = () => {
+      if (!cancelled) setLoadVideo(true);
+    };
+    const w = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    if (typeof w.requestIdleCallback === "function") {
+      const id = w.requestIdleCallback(start, { timeout: 2500 });
+      return () => {
+        cancelled = true;
+        w.cancelIdleCallback?.(id);
+      };
+    }
+    const timer = window.setTimeout(start, 1400);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
+  }, [reduce, backgroundVideo]);
+
+  // Pause the hero video when the hero scrolls out of view.
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (entry) setInView(entry.isIntersecting);
+      },
+      { threshold: 0.08 },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  // Pause the hero video when the tab is hidden.
+  useEffect(() => {
+    const onVisibility = () => setTabVisible(!document.hidden);
+    document.addEventListener("visibilitychange", onVisibility);
+    onVisibility();
+    return () => document.removeEventListener("visibilitychange", onVisibility);
+  }, []);
+
+  const sendVideoCommand = useCallback((func: string, args: unknown[] = []) => {
+    iframeRef.current?.contentWindow?.postMessage(JSON.stringify({ event: "command", func, args }), "*");
+  }, []);
+
+  const hideVideoCaptions = useCallback(() => {
+    sendVideoCommand("unloadModule", ["captions"]);
+  }, [sendVideoCommand]);
+
+  // The YouTube embed only reports its state after this listening handshake.
+  const sendVideoListening = useCallback(() => {
+    iframeRef.current?.contentWindow?.postMessage(
+      JSON.stringify({ event: "listening", id: "hero-bg", channel: "widget" }),
+      "*",
+    );
+  }, []);
+
+  // Handshake and start after the embed mounts; retry until the player reports
+  // that it is playing, in case the embed itself is still loading.
+  useEffect(() => {
+    if (!loadVideo || reduce !== false || videoPlaying) return;
+    const timers = [0, 500, 1100, 1800, 2800, 4000, 5500, 7500, 10000].map((ms, i) =>
+      window.setTimeout(() => {
+        sendVideoListening();
+        if (i < 3) hideVideoCaptions();
+        if (inView && tabVisible) {
+          sendVideoCommand("mute");
+          sendVideoCommand("playVideo");
+        }
+      }, ms),
+    );
+    return () => timers.forEach((timer) => window.clearTimeout(timer));
+  }, [loadVideo, reduce, videoPlaying, inView, tabVisible, sendVideoCommand, sendVideoListening, hideVideoCaptions]);
+
+  // Play only while the hero is on screen and the tab is visible. The hero
+  // video is always muted, so it never competes with the sticky music player.
+  useEffect(() => {
+    if (!loadVideo || reduce !== false) return;
+    if (!inView || !tabVisible) {
+      sendVideoCommand("pauseVideo");
+      return;
+    }
+    sendVideoListening();
+    sendVideoCommand("mute");
+    sendVideoCommand("playVideo");
+  }, [loadVideo, reduce, inView, tabVisible, sendVideoCommand, sendVideoListening]);
+
+  // Track the player state reported by the YouTube embed. If it ever reports
+  // that sound is on, mute it again: the hero is visual only.
+  useEffect(() => {
+    const onMessage = (event: MessageEvent) => {
+      if (!event.origin.includes("youtube")) return;
+      if (typeof event.data !== "string") return;
+      try {
+        const data = JSON.parse(event.data) as {
+          event?: string;
+          info?: { playerState?: number; muted?: boolean };
+        };
+        if (data.event === "onReady") hideVideoCaptions();
+        const info = data.info;
+        if (!info) return;
+        if (info.muted === false) sendVideoCommand("mute");
+        if (typeof info.playerState === "number") setVideoPlaying(info.playerState === 1);
+      } catch {
+        // Ignore messages that are not JSON.
+      }
+    };
+    window.addEventListener("message", onMessage);
+    return () => window.removeEventListener("message", onMessage);
+  }, [sendVideoCommand, hideVideoCaptions]);
+
+  const videoSrc =
+    backgroundVideo && typeof window !== "undefined"
+      ? `https://www.youtube-nocookie.com/embed/${backgroundVideo.id}?autoplay=1&mute=1&loop=1&playlist=${backgroundVideo.id}&controls=0&modestbranding=1&playsinline=1&rel=0&iv_load_policy=3&cc_load_policy=0&disablekb=1&fs=0&enablejsapi=1&origin=${encodeURIComponent(window.location.origin)}`
+      : null;
+
   const active = safeSlides[index] ?? safeSlides[0];
 
   return (
     <section
       ref={ref}
-      className="hero"
+      className={cn("hero", videoPlaying && "hero--video")}
       aria-label="JadoeFromTheTrap — official website"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
@@ -65,6 +198,32 @@ export function Hero({ slides, kicker, latestRelease, latestVideo }: HeroProps) 
             )}
           </div>
         ))}
+        {backgroundVideo && (
+          <div className="hero__video" aria-hidden="true">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={backgroundVideo.poster} alt="" className="hero__video-poster" decoding="async" />
+            {loadVideo && reduce === false && videoSrc && (
+              <div className={cn("hero__video-frame", videoPlaying && "is-playing")}>
+                <iframe
+                  ref={iframeRef}
+                  src={videoSrc}
+                  title={`${backgroundVideo.title} music video background`}
+                  tabIndex={-1}
+                  allow="autoplay; encrypted-media; picture-in-picture"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  onLoad={() => {
+                    sendVideoListening();
+                    hideVideoCaptions();
+                    if (inView && tabVisible && reduce === false) {
+                      sendVideoCommand("mute");
+                      sendVideoCommand("playVideo");
+                    }
+                  }}
+                />
+              </div>
+            )}
+          </div>
+        )}
         <div className="hero__scrim" aria-hidden="true" />
       </motion.div>
 

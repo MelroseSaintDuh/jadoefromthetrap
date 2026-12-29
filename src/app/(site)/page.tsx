@@ -35,6 +35,7 @@ export default function HomePage() {
       line: `${v.displayTitle} — ${v.credits.length ? v.credits.join(", ") : `${v.channel} on YouTube`}`,
     }));
 
+  const backgroundVideo = getVideo("band-4-band");
   const featuredVideo = getVideo("doing-enough") ?? VIDEOS_NEWEST_FIRST[0];
   const sideVideos = VIDEOS_NEWEST_FIRST.filter((v) => v.slug !== featuredVideo.slug && v.category === "music-video").slice(0, 3);
   const latestNews = NEWS[0];
@@ -59,6 +60,15 @@ export default function HomePage() {
         kicker="JadoeFromTheTrap — hip-hop artist"
         latestRelease={{ slug: latest.slug, title: latest.title, year: formatYear(latest.releaseDate) }}
         latestVideo={{ slug: LATEST_VIDEO.slug, title: LATEST_VIDEO.displayTitle }}
+        backgroundVideo={
+          backgroundVideo
+            ? {
+                id: backgroundVideo.youtubeId,
+                title: backgroundVideo.displayTitle,
+                poster: videoThumbnail(backgroundVideo),
+              }
+            : null
+        }
       />
 
       {/* 01 — identity */}

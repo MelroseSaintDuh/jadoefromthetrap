@@ -52,6 +52,17 @@ One player is mounted once in `src/app/(site)/layout.tsx` (`MusicPlayerProvider`
 
 Audio comes from `data/player.ts`: the official 30-second preview clips from Apple's public iTunes lookup API (`previewUrl`), streamed from Apple's servers. No audio is hosted here. All 19 own releases and both featured appearances have a preview. `Play` buttons on release cards, release pages, the Home hero and the Music page load that track in the player; when nothing is loaded the bar shows a `Play latest` control. Clips are labelled `Preview` in the bar and track list.
 
+## Home hero background video
+
+The Home hero plays **BAND 4 BAND** (`8uQlaYU3_Gk`, from `getVideo("band-4-band")` in `data/videos.ts`, official channel JadoeFromTheTrap) as a silent, looping background behind the hero content (`src/components/site/Hero.tsx`). It is a YouTube privacy-enhanced IFrame embed (`youtube-nocookie.com`) with `autoplay=1`, `mute=1`, `loop=1`, `playlist=8uQlaYU3_Gk`, `controls=0`, `modestbranding=1`, `playsinline=1`, `rel=0` and `iv_load_policy=3`; no video file is hosted here. The hosted poster is the video's own thumbnail (`i.ytimg.com`), shown while the embed loads and whenever the video is not playing.
+
+- **Always muted:** the hero is visual only. It sends `mute` on start and again if the player ever reports that sound is on; it never competes with the persistent music player.
+- **Loads on idle:** the embed mounts only after the page settles (`requestIdleCallback`, 2.5 s timeout, 1.4 s fallback), never under `prefers-reduced-motion` and not when the browser reports `saveData`.
+- **Pauses:** when the tab is hidden (`visibilitychange`), when the hero scrolls out of view (IntersectionObserver), and never plays under `prefers-reduced-motion` (poster only).
+- **Cover fit, no controls:** the 16:9 iframe is scaled with container query units so it always fills the hero with no letterbox bars, ignores pointer events, and has no sound control. Captions are unloaded on ready.
+- **Readable type:** when the video plays, `hero--video` adds a stronger left-to-right scrim on top of the base gradient. Measured against frames across the video, the hero text passes WCAG AA (kicker and small labels at 4.5:1 or more, the display headline at 3:1 or more).
+- **Fallback:** before load and in reduced motion, the hero shows the poster image (plus the existing still slides/static copy). The headline, buttons and Upcoming show line are unchanged.
+
 ## Contact form and environment variables
 
 Set these in Vercel (Project → Settings → Environment Variables) and in `.env.local` for local work. See `.env.example`.
@@ -78,7 +89,7 @@ curl -s -X POST http://localhost:3000/api/contact \
 Tokens live only in `src/app/globals.css`. The palette comes from the artist's own public material: night black `#0b0b0d`, CEO crimson `#d8232a`, money gold `#f2b33d`, ocean teal `#1fa39b`, cool chalk `#e8e9e6`. Fonts: Bowlby One (display), Instrument Sans (body), DM Mono (data), loaded with `next/font`.
 
 - Fixed channel bar that turns solid on scroll; full-screen index menu under 1180px.
-- Full-bleed hero stage with official video stills, staggered wordmark and reduced-motion support.
+- Full-bleed hero stage with official video stills, a muted looping background video (poster fallback), staggered wordmark and reduced-motion support.
 - Rules, square artwork and tape-label tags; no gradients on text or surfaces, no marquees, no pill cards.
 - Every image has alt text; focus states are visible on both dark and light sections; headings are ordered and each page has one `<h1>`.
 - Video and audio embeds load only after explicit user action (detail pages embed on purpose so the player is in the HTML).
