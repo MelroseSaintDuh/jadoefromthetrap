@@ -6,7 +6,7 @@ import { VideoFacade } from "@/components/site/VideoFacade";
 import { Reveal } from "@/components/site/Reveal";
 import { JsonLd } from "@/components/site/JsonLd";
 import { ArrowRightIcon, ArrowUpRightIcon } from "@/components/ui/Icons";
-import { VIDEOS, VIDEO_CATEGORY_LABEL, getVideo, videoThumbnail } from "@data/videos";
+import { VIDEOS, VIDEO_CATEGORY_LABEL, getVideo, videoThumbnail, videoCatalog } from "@data/videos";
 import { getReleaseByVideoSlug, getFeatureByVideoSlug } from "@data/releases";
 import { buildPageMetadata } from "@/lib/seo";
 import { breadcrumbJsonLd, videoObjectJsonLd } from "@/lib/jsonld";
@@ -65,6 +65,7 @@ export default async function VideoPage({ params }: Params) {
               <p className="watch__kicker mono">
                 <span>{VIDEO_CATEGORY_LABEL[video.category]}</span>
                 <span>{formatDate(video.uploadDate, { month: "long" })}</span>
+                <span>{videoCatalog(video.slug)}</span>
                 <span>{video.channel}</span>
               </p>
               <h1 className="watch__title">{video.displayTitle}</h1>

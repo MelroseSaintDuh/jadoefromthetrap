@@ -50,6 +50,9 @@ interface PlayerContextValue {
 
 const PlayerContext = createContext<PlayerContextValue | null>(null);
 
+/** Printed catalogue number for the deck: FTT–001 … */
+const catNo = (n: number) => `FTT–${String(n + 1).padStart(3, "0")}`;
+
 export function usePlayer(): PlayerContextValue {
   const ctx = useContext(PlayerContext);
   if (!ctx) throw new Error("usePlayer must be used inside MusicPlayerProvider");
@@ -318,6 +321,7 @@ function PlayerDeck({
   const reduce = useReducedMotion();
   const max = duration > 0 ? duration : 30;
   const pct = Math.min(100, Math.max(0, (currentTime / max) * 100));
+  const activeIndex = currentTrack ? queue.findIndex((t) => t.id === currentTrack.id) : -1;
   const latest = LATEST_PLAYABLE_TRACK;
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -376,7 +380,7 @@ function PlayerDeck({
           </div>
           <p className="player__queue-note">30-second previews. The full song opens on Apple Music.</p>
           <ol className="player__queue-list">
-            {filtered.map(({ t }) => (
+            {filtered.map(({ t, i }) => (
               <li key={t.id}>
                 <button
                   type="button"
@@ -384,6 +388,7 @@ function PlayerDeck({
                   aria-current={t.id === currentTrack?.id ? "true" : undefined}
                   onClick={() => playTrack(t)}
                 >
+                  <span className="mono player__queue-no" aria-hidden="true">A{String(i + 1).padStart(2, "0")}</span>
                   <span className="player__queue-art">
                     <Image src={t.artworkUrl} alt="" width={40} height={40} />
                   </span>
@@ -467,6 +472,7 @@ function PlayerDeck({
                 </span>
                 <div className="player__meta">
                   <span className="mono player__eyebrow">
+                    <span className="player__cat" aria-hidden="true">{activeIndex >= 0 ? catNo(activeIndex) : "FTT–000"}</span>{" "}
                     <i className="player__preview-tag">Preview</i>{" "}
                     {isPlaying ? (
                       <>

@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { PageIntro } from "@/components/site/PageIntro";
 import { JsonLd } from "@/components/site/JsonLd";
 import { Reveal } from "@/components/site/Reveal";
+import { BrandMark } from "@/components/ui/BrandMark";
 import { ArrowRightIcon, ArrowUpRightIcon } from "@/components/ui/Icons";
 import { STATS } from "@data/career";
 import { getVideo, videoThumbnail } from "@data/videos";
@@ -116,7 +117,8 @@ export default function AboutPage() {
               </figure>
             )}
             <div className="fact-card">
-              <span className="mono">Fact sheet</span>
+              <BrandMark className="fact-card__crest" />
+              <span className="mono">Fact sheet · FTT–LP–001</span>
               <h2>On the record</h2>
               <dl>
                 <div><dt>Name</dt><dd>JadoeFromTheTrap</dd></div>

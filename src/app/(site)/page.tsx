@@ -6,7 +6,7 @@ import { Reveal } from "@/components/site/Reveal";
 import { VideoFacade } from "@/components/site/VideoFacade";
 import { JsonLd } from "@/components/site/JsonLd";
 import { ArrowRightIcon, ArrowUpRightIcon, PlayIcon } from "@/components/ui/Icons";
-import { RELEASES_NEWEST_FIRST, LATEST_RELEASE } from "@data/releases";
+import { RELEASES_NEWEST_FIRST, LATEST_RELEASE, releaseCatalog } from "@data/releases";
 import { VIDEOS_NEWEST_FIRST, LATEST_VIDEO, getVideo, videoThumbnail, VIDEO_CATEGORY_LABEL } from "@data/videos";
 import { NEWS } from "@data/news";
 import { STATS } from "@data/career";
@@ -113,6 +113,7 @@ export default function HomePage() {
 
           <div className="home-feature">
             <Reveal className="home-feature__art">
+              <div className="home-feature__disc" aria-hidden="true" />
               <Link href={`/music/${latest.slug}`} aria-label={`Open ${latest.title}`}>
                 <Image
                   src={latest.artworkUrl}
@@ -123,7 +124,7 @@ export default function HomePage() {
                   className="home-feature__img parallax-media parallax-media--cover"
                 />
               </Link>
-              <span className="mono home-feature__stamp">Latest release</span>
+              <span className="mono home-feature__stamp">Latest release · {releaseCatalog(latest.slug)}</span>
             </Reveal>
             <Reveal className="home-feature__info" delay={0.08}>
               <p className="mono home-feature__meta">{latest.kind} · {formatDate(latest.releaseDate)} · {latest.duration}</p>
@@ -260,7 +261,7 @@ export default function HomePage() {
         <div className="wrap home-book__grid">
           <Reveal>
             <p className="index mono"><span>05</span> Booking &amp; business</p>
-            <h2 id="book-title" className="display home-book__title">Book<br />Jadoe.</h2>
+            <h2 id="book-title" className="display home-book__title">Book<br /><span className="home-book__outline">Jadoe.</span></h2>
           </Reveal>
           <Reveal className="home-book__side" delay={0.08}>
             {UPCOMING_SHOW && (

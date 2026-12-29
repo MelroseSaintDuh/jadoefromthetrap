@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/site/JsonLd";
 import { ArrowRightIcon, ArrowUpRightIcon } from "@/components/ui/Icons";
-import { RELEASES, getRelease } from "@data/releases";
+import { RELEASES, getRelease, releaseCatalog } from "@data/releases";
 import { getVideo, videoThumbnail } from "@data/videos";
 import { buildPageMetadata } from "@/lib/seo";
 import { breadcrumbJsonLd, musicAlbumJsonLd } from "@/lib/jsonld";
@@ -65,11 +65,14 @@ export default async function ReleasePage({ params }: Params) {
               <span aria-current="page">{release.shortTitle}</span>
             </nav>
             <div className="release-hero__grid">
-              <div className="release-hero__art">
-                <Image src={release.artworkUrl} alt={`Cover art for ${release.title} by JadoeFromTheTrap`} width={1000} height={1000} sizes="(max-width: 960px) 300px, 380px" priority className="release-hero__img" />
+              <div className="release-hero__art-wrap">
+                <div className="release-hero__disc" aria-hidden="true" />
+                <div className="release-hero__art">
+                  <Image src={release.artworkUrl} alt={`Cover art for ${release.title} by JadoeFromTheTrap`} width={1000} height={1000} sizes="(max-width: 960px) 300px, 380px" priority className="release-hero__img" />
+                </div>
               </div>
               <div>
-                <p className="mono release-hero__kicker">{release.kind} · {formatDate(release.releaseDate)}</p>
+                <p className="mono release-hero__kicker">{release.kind} · {formatDate(release.releaseDate)} · {releaseCatalog(release.slug)}</p>
                 <h1 className="release-hero__title">{release.title}</h1>
                 <p className="release-hero__desc">{release.summary}</p>
                 <div className="release-hero__facts">
@@ -205,6 +208,10 @@ export default async function ReleasePage({ params }: Params) {
                       <Image src={r.artworkUrl} alt={`Cover art for ${r.title}`} fill sizes="(max-width: 540px) 92vw, 22vw" className="release-card__img" />
                       <span className="mono release-card__tag">{r.kind}</span>
                     </Link>
+                    <div className="release-card__band mono">
+                      <b>{releaseCatalog(r.slug)}</b>
+                      <span>{r.kind} · Side A</span>
+                    </div>
                     <div className="release-card__body">
                       <h3><Link href={`/music/${r.slug}`}>{r.title}</Link></h3>
                       <p className="mono release-card__meta">{formatDate(r.releaseDate)} · {r.duration}</p>

@@ -51,6 +51,12 @@ export function SiteFooter() {
           <span className="mono">© {year} {SITE.name}. All rights reserved.</span>
           <span className="mono">Official website · <Link href="/contact">Contact</Link> · <Link href="/socials">All accounts</Link></span>
         </Reveal>
+
+        <div className="site-footer__back">
+          <span className="site-footer__barcode" aria-hidden="true" />
+          <span className="mono">FTT–LP–0001 · Fromthetrap Ent // Untitledexport Records</span>
+          <span className="mono">℗ 2022–{year} {SITE.name}</span>
+        </div>
       </div>
     </footer>
   );

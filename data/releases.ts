@@ -493,6 +493,12 @@ export function getFeatureByVideoSlug(videoSlug: string): FeatureAppearance | un
 
 export const LATEST_RELEASE: Release = RELEASES_NEWEST_FIRST[0];
 
+/** Printed catalogue number for an own release, oldest pressing first: FTT–001 … */
+export function releaseCatalog(slug: string): string {
+  const i = RELEASES.findIndex((r) => r.slug === slug);
+  return `FTT–${String((i < 0 ? 0 : i) + 1).padStart(3, "0")}`;
+}
+
 export const RELEASE_YEARS: number[] = Array.from(
   new Set(RELEASES.map((r) => Number(r.releaseDate.slice(0, 4)))),
 ).sort((a, b) => b - a);

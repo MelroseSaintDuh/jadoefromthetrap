@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import type { Release } from "@data/releases";
+import { releaseCatalog, type Release } from "@data/releases";
 import { formatDate } from "@/lib/format";
 import { ArrowUpRightIcon, SearchIcon } from "@/components/ui/Icons";
 import { PlayTrackButton } from "./PlayTrackButton";
@@ -106,6 +106,10 @@ export function MusicLibrary({ releases }: { releases: Release[] }) {
                 <span className="mono release-card__tag">{r.kind}</span>
                 {r.slug === latestSlug && <span className="mono release-card__star">Latest</span>}
               </Link>
+              <div className="release-card__band mono">
+                <b>{releaseCatalog(r.slug)}</b>
+                <span>{r.kind} · Side A</span>
+              </div>
               <div className="release-card__body">
                 <h3><Link href={`/music/${r.slug}`}>{r.title}</Link></h3>
                 <p className="mono release-card__meta">

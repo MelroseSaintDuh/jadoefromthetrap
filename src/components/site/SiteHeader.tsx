@@ -58,6 +58,8 @@ export function SiteHeader() {
           </span>
         </Link>
 
+        <span className="mono site-header__cat" aria-hidden="true">FTT–LP–001</span>
+
         <nav className="site-nav" aria-label="Primary">
           {desktopNav.map((item) => {
             const active = item.href === "/" ? pathname === "/" : pathname === item.href || pathname.startsWith(item.href + "/");

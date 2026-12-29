@@ -357,6 +357,13 @@ export const VIDEOS_NEWEST_FIRST: VideoItem[] = [...VIDEOS].sort(
   (a, b) => b.uploadDate.localeCompare(a.uploadDate),
 );
 
+/** Printed catalogue number for a video, oldest upload first: FTV–001 … */
+export function videoCatalog(slug: string): string {
+  const sorted = [...VIDEOS].sort((a, b) => a.uploadDate.localeCompare(b.uploadDate));
+  const i = sorted.findIndex((v) => v.slug === slug);
+  return `FTV–${String((i < 0 ? 0 : i) + 1).padStart(3, "0")}`;
+}
+
 export function getVideo(slug: string): VideoItem | undefined {
   return VIDEOS.find((v) => v.slug === slug);
 }

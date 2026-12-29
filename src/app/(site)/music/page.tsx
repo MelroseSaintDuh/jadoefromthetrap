@@ -49,7 +49,7 @@ export default function MusicPage() {
           </div>
           <div className="release-grid">
             {FEATURES.map((f, i) => (
-              <Reveal key={f.slug} as="article" className="release-card" delay={Math.min(i, 5) * 0.05} style={{ borderColor: "rgba(245,243,239,0.24)" }}>
+              <Reveal key={f.slug} as="article" className="release-card" delay={Math.min(i, 5) * 0.05}>
                 <Link href={`/collaborations#${f.slug}`} className="release-card__art" aria-label={`Open ${f.trackTitle}`}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={f.artworkUrl} alt={`Cover art for ${f.albumTitle} by ${f.hostArtist}`} style={{ width: "100%", height: "100%", objectFit: "cover" }} />

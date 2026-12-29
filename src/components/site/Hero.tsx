@@ -185,6 +185,14 @@ export function Hero({ slides, kicker, latestRelease, latestVideo, backgroundVid
       <div className="hero__grid">
         <div className="hero__content">
           <motion.p
+            className="hero__cat mono"
+            initial={reduce ? false : { opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1], delay: 0.02 }}
+          >
+            <b>FTT–LP–001</b><span>Side A</span><span>33⅓ RPM</span><span>Fromthetrap Ent.</span>
+          </motion.p>
+          <motion.p
             className="hero__kicker mono"
             initial={reduce ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
@@ -223,43 +231,10 @@ export function Hero({ slides, kicker, latestRelease, latestVideo, backgroundVid
             <span className="mono">Singles. Videos. Features.</span>
             <span className="mono">On the record since 2022.</span>
           </motion.p>
-
-          <motion.div
-            className="hero__lower"
-            initial={reduce ? false : { opacity: 0, y: 22 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.82 }}
-          >
-            <div className="hero__still" key={index}>
-              <span className="mono">Still {String(index + 1).padStart(2, "0")} / {String(safeSlides.length).padStart(2, "0")} — {active.kicker}</span>
-              <p>{active.line}</p>
-            </div>
-            <div className="hero__actions">
-              {latestRelease && (
-                <PlayTrackButton
-                  slug={latestRelease.slug}
-                  className="btn btn--gold play-btn"
-                  label={`Play latest: ${latestRelease.title.replace(/\s*\(feat\..*\)$/i, "")}`}
-                />
-              )}
-              {latestRelease && (
-                <Link href={`/music/${latestRelease.slug}`} className="btn btn--ghost-light">
-                  New release <ArrowRightIcon width={15} height={15} />
-                </Link>
-              )}
-              {latestVideo && (
-                <Link href={`/videos/${latestVideo.slug}`} className="btn btn--ghost-light">
-                  Watch the video <ArrowUpRightIcon width={15} height={15} />
-                </Link>
-              )}
-              <Link href="/contact" className="hero__text-link">
-                Book Jadoe <ArrowRightIcon width={18} height={18} />
-              </Link>
-            </div>
-          </motion.div>
         </div>
 
         <div className="hero__media">
+          <div className="hero__record" aria-hidden="true" />
           <div className="hero__frame">
             <motion.div className="hero__stage" style={reduce ? undefined : { y: stageY }}>
               {safeSlides.map((s, i) => (
@@ -271,7 +246,7 @@ export function Hero({ slides, kicker, latestRelease, latestVideo, backgroundVid
                       fill
                       priority={i === 0}
                       fetchPriority={i === 0 ? "high" : "auto"}
-                      sizes="(max-width: 960px) 92vw, 42vw"
+                      sizes="(max-width: 960px) 100vw, 52vw"
                       className="hero__img"
                     />
                   )}
@@ -318,7 +293,7 @@ export function Hero({ slides, kicker, latestRelease, latestVideo, backgroundVid
                     className={cn("hero__dot", i === index && "is-active")}
                     onClick={() => setIndex(i)}
                   >
-                    <span className="mono">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="mono">A{i + 1}</span>
                     <i aria-hidden="true" />
                   </button>
                 ))}
@@ -332,6 +307,40 @@ export function Hero({ slides, kicker, latestRelease, latestVideo, backgroundVid
             <div className="hero__scroll mono" aria-hidden="true">Scroll <span /></div>
           </div>
         </div>
+
+        <motion.div
+          className="hero__lower"
+          initial={reduce ? false : { opacity: 0, y: 22 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.82 }}
+        >
+          <div className="hero__still" key={index}>
+            <span className="mono">Still {String(index + 1).padStart(2, "0")} / {String(safeSlides.length).padStart(2, "0")} — {active.kicker}</span>
+            <p>{active.line}</p>
+          </div>
+          <div className="hero__actions">
+            {latestRelease && (
+              <PlayTrackButton
+                slug={latestRelease.slug}
+                className="btn btn--gold play-btn"
+                label={`Play latest: ${latestRelease.title.replace(/\s*\(feat\..*\)$/i, "")}`}
+              />
+            )}
+            {latestRelease && (
+              <Link href={`/music/${latestRelease.slug}`} className="btn btn--ghost-light">
+                New release <ArrowRightIcon width={15} height={15} />
+              </Link>
+            )}
+            {latestVideo && (
+              <Link href={`/videos/${latestVideo.slug}`} className="btn btn--ghost-light">
+                Watch the video <ArrowUpRightIcon width={15} height={15} />
+              </Link>
+            )}
+            <Link href="/contact" className="hero__text-link">
+              Book Jadoe <ArrowRightIcon width={18} height={18} />
+            </Link>
+          </div>
+        </motion.div>
       </div>
     </section>
   );
