@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { GALLERY_KIND_LABEL, type GalleryItem, type GalleryKind } from "@data/gallery";
+import { Reveal } from "./Reveal";
 
 const KINDS: GalleryKind[] = ["artwork", "still", "press"];
 
@@ -38,8 +39,8 @@ export function GalleryGrid({ items }: { items: GalleryItem[] }) {
       </p>
 
       <div className="gallery-grid">
-        {filtered.map((g) => (
-          <figure key={g.id} className="gallery-card">
+        {filtered.map((g, i) => (
+          <Reveal key={g.id} as="figure" className="gallery-card" delay={Math.min(i, 7) * 0.04}>
             <div className={g.kind === "artwork" ? "gallery-card__frame" : "gallery-card__frame gallery-card__frame--wide"}>
               <Image
                 src={g.image}
@@ -57,7 +58,7 @@ export function GalleryGrid({ items }: { items: GalleryItem[] }) {
                 {g.href && <Link href={g.href} className="text-link">Open page</Link>}
               </div>
             </figcaption>
-          </figure>
+          </Reveal>
         ))}
       </div>
     </div>

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { VideoFacade } from "@/components/site/VideoFacade";
+import { Reveal } from "@/components/site/Reveal";
 import { JsonLd } from "@/components/site/JsonLd";
 import { ArrowRightIcon, ArrowUpRightIcon } from "@/components/ui/Icons";
 import { VIDEOS, VIDEO_CATEGORY_LABEL, getVideo, videoThumbnail } from "@data/videos";
@@ -111,8 +112,8 @@ export default async function VideoPage({ params }: Params) {
               <Link href="/videos" className="section-link">All {VIDEOS.length} videos <ArrowRightIcon width={18} height={18} /></Link>
             </div>
             <div className="video-grid">
-              {moreOrOthers.map((v) => (
-                <article key={v.slug} className="video-card">
+              {moreOrOthers.map((v, i) => (
+                <Reveal key={v.slug} as="article" className="video-card" delay={Math.min(i, 4) * 0.05}>
                   <Link href={`/videos/${v.slug}`} className="video-facade" aria-label={`Open video: ${v.displayTitle}`} style={{ display: "block" }}>
                     <Image src={videoThumbnail(v)} alt={`Official thumbnail for ${v.displayTitle}`} fill sizes="(max-width: 540px) 92vw, (max-width: 960px) 45vw, 30vw" className="video-facade__img" />
                   </Link>
@@ -121,7 +122,7 @@ export default async function VideoPage({ params }: Params) {
                     <span className="mono video-card__date">{formatDate(v.uploadDate)}</span>
                   </div>
                   <h3 className="video-card__title"><Link href={`/videos/${v.slug}`}>{v.displayTitle}</Link></h3>
-                </article>
+                </Reveal>
               ))}
             </div>
           </div>

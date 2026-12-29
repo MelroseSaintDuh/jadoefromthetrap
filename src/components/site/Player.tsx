@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
   createContext,
   useCallback,
@@ -314,6 +315,7 @@ function PlayerDeck({
     setCollapsed,
   } = usePlayer();
   const [query, setQuery] = useState("");
+  const reduce = useReducedMotion();
   const max = duration > 0 ? duration : 30;
   const pct = Math.min(100, Math.max(0, (currentTime / max) * 100));
   const latest = LATEST_PLAYABLE_TRACK;
@@ -333,9 +335,26 @@ function PlayerDeck({
       data-started={started ? "true" : "false"}
       data-collapsed={collapsed ? "true" : "false"}
       data-queue-open={queueOpen ? "true" : "false"}
+      data-playing={isPlaying ? "true" : "false"}
     >
-      {queueOpen && (
-        <div className="player__queue" id="player-queue" aria-label="Track list">
+      <AnimatePresence initial={false}>
+        {queueOpen && (
+          <motion.div
+            key="player-queue-shell"
+            className="player__queue-shell"
+            initial={reduce ? false : { height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={reduce ? { opacity: 0 } : { height: 0, opacity: 0 }}
+            transition={
+              reduce
+                ? { duration: 0 }
+                : {
+                    height: { duration: 0.32, ease: [0.22, 1, 0.36, 1] },
+                    opacity: { duration: 0.22, ease: "easeOut" },
+                  }
+            }
+          >
+            <div className="player__queue" id="player-queue" aria-label="Track list">
           <div className="player__queue-head">
             <div>
               <span className="mono player__queue-kicker">Track list · 30-second previews</span>
@@ -389,13 +408,21 @@ function PlayerDeck({
             ))}
             {filtered.length === 0 && <li className="player__queue-empty">No tracks match “{query}”.</li>}
           </ol>
-        </div>
-      )}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       <div className="player__bar">
         {!started && latest ? (
           <div className="player__idle">
-            <div className="player__now">
+            <motion.div
+              key="player-idle"
+              className="player__now"
+              initial={reduce ? false : { opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={reduce ? { duration: 0 } : { duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+            >
               <span className="player__art-wrap">
                 <Image src={latest.artworkUrl} alt="" width={52} height={52} className="player__art" />
               </span>
@@ -404,10 +431,10 @@ function PlayerDeck({
                 <strong className="player__title">Play JadoeFromTheTrap</strong>
                 <span className="player__release">Start with the latest: {latest.title} · 30-second clips</span>
               </div>
-            </div>
+            </motion.div>
             <div className="player__idle-actions">
               <button type="button" className="player__play player__play--latest" onClick={toggle} aria-label={`Play latest preview: ${latest.title}`}>
-                <PlayIcon width={20} height={20} />
+                <span className="player__icon-swap" key="idle-play" aria-hidden="true"><PlayIcon width={20} height={20} /></span>
                 <span>Play latest</span>
               </button>
               <button
@@ -426,7 +453,13 @@ function PlayerDeck({
         ) : (
           currentTrack && (
             <>
-              <div className="player__now">
+              <motion.div
+                key={`player-track-${currentTrack.id}`}
+                className="player__now"
+                initial={reduce ? false : { opacity: 0, x: 10 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={reduce ? { duration: 0 } : { duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+              >
                 <span className="player__art-wrap">
                   {currentTrack.artworkUrl ? (
                     <Image src={currentTrack.artworkUrl} alt="" width={52} height={52} className="player__art" />
@@ -434,7 +467,14 @@ function PlayerDeck({
                 </span>
                 <div className="player__meta">
                   <span className="mono player__eyebrow">
-                    <i className="player__preview-tag">Preview</i> {isPlaying ? "Now playing" : "Paused"}
+                    <i className="player__preview-tag">Preview</i>{" "}
+                    {isPlaying ? (
+                      <>
+                        <span className="player__eq player__eq--inline" aria-hidden="true"><i /><i /><i /></span> Now playing
+                      </>
+                    ) : (
+                      "Paused"
+                    )}
                   </span>
                   <strong className="player__title">{currentTrack.title}</strong>
                   <span className="player__release">
@@ -444,7 +484,7 @@ function PlayerDeck({
                       : ""}
                   </span>
                 </div>
-              </div>
+              </motion.div>
 
               <div className="player__controls">
                 <button type="button" className="player__ctrl" onClick={prev} aria-label="Previous track" disabled={queue.length < 2}>
@@ -456,7 +496,9 @@ function PlayerDeck({
                   onClick={toggle}
                   aria-label={isPlaying ? "Pause preview" : "Play preview"}
                 >
-                  {isPlaying ? <PauseIcon width={20} height={20} /> : <PlayIcon width={20} height={20} />}
+                  <span className="player__icon-swap" key={isPlaying ? "pause" : "play"} aria-hidden="true">
+                    {isPlaying ? <PauseIcon width={20} height={20} /> : <PlayIcon width={20} height={20} />}
+                  </span>
                 </button>
                 <button type="button" className="player__ctrl" onClick={next} aria-label="Next track" disabled={queue.length < 2}>
                   <NextIcon width={18} height={18} />
@@ -519,7 +561,9 @@ function PlayerDeck({
           aria-label={collapsed ? "Expand player" : "Collapse player"}
           aria-expanded={!collapsed}
         >
-          {collapsed ? <ChevronUpIcon width={18} height={18} /> : <ChevronDownIcon width={18} height={18} />}
+          <span className="player__icon-swap" key={collapsed ? "expand" : "collapse"} aria-hidden="true">
+            {collapsed ? <ChevronUpIcon width={18} height={18} /> : <ChevronDownIcon width={18} height={18} />}
+          </span>
         </button>
 
         {started && (

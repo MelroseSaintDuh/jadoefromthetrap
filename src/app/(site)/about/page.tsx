@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { PageIntro } from "@/components/site/PageIntro";
 import { JsonLd } from "@/components/site/JsonLd";
+import { Reveal } from "@/components/site/Reveal";
 import { ArrowRightIcon, ArrowUpRightIcon } from "@/components/ui/Icons";
 import { STATS } from "@data/career";
 import { getVideo, videoThumbnail } from "@data/videos";
@@ -41,7 +42,7 @@ export default function AboutPage() {
 
       <section className="chapter chapter--chalk chapter--tight">
         <div className="wrap story-bio__grid">
-          <div className="story-bio__copy">
+          <Reveal className="story-bio__copy">
             <p>
               JadoeFromTheTrap is a hip-hop and rap artist whose music has been published publicly since 2022. Her releases appear on
               Apple Music, Spotify, Amazon Music, Audiomack and YouTube under the names JadoeFromTheTrap and JadoeFROMTHETRAP.
@@ -98,9 +99,9 @@ export default function AboutPage() {
               <Link href="/music" className="btn btn--ghost-ink">Full discography</Link>
               <Link href="/socials" className="btn btn--ghost-ink">Official accounts <ArrowUpRightIcon width={15} height={15} /></Link>
             </div>
-          </div>
+          </Reveal>
 
-          <aside className="story-bio__visual">
+          <Reveal as="aside" className="story-bio__visual" delay={0.08}>
             {still && (
               <figure>
                 <Image
@@ -109,7 +110,7 @@ export default function AboutPage() {
                   width={1280}
                   height={720}
                   sizes="(max-width: 960px) 92vw, 40vw"
-                  className="story-bio__img"
+                  className="story-bio__img parallax-media"
                 />
                 <figcaption className="mono">Official video still: “{still.displayTitle}” · Dir. EliShotEm717 · {still.channel}</figcaption>
               </figure>
@@ -128,7 +129,7 @@ export default function AboutPage() {
                 <div><dt>Official accounts</dt><dd>{SOCIALS.filter((s) => s.primary).map((s) => s.platform).join(", ")}</dd></div>
               </dl>
             </div>
-          </aside>
+          </Reveal>
         </div>
       </section>
     </>

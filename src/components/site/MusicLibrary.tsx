@@ -7,6 +7,7 @@ import type { Release } from "@data/releases";
 import { formatDate } from "@/lib/format";
 import { ArrowUpRightIcon, SearchIcon } from "@/components/ui/Icons";
 import { PlayTrackButton } from "./PlayTrackButton";
+import { Reveal } from "./Reveal";
 
 type Filter = "all" | "features" | "freestyle" | string;
 
@@ -92,8 +93,8 @@ export function MusicLibrary({ releases }: { releases: Release[] }) {
         </div>
       ) : (
         <div className="release-grid">
-          {filtered.map((r) => (
-            <article key={r.slug} className="release-card">
+          {filtered.map((r, i) => (
+            <Reveal key={r.slug} as="article" className="release-card" delay={Math.min(i, 7) * 0.04}>
               <Link href={`/music/${r.slug}`} className="release-card__art" aria-label={`Open ${r.title}`}>
                 <Image
                   src={r.artworkUrl}
@@ -120,7 +121,7 @@ export function MusicLibrary({ releases }: { releases: Release[] }) {
                   ))}
                 </div>
               </div>
-            </article>
+            </Reveal>
           ))}
         </div>
       )}

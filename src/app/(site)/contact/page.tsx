@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { PageIntro } from "@/components/site/PageIntro";
 import { ContactForm, ContactFallback } from "@/components/site/ContactForm";
 import { JsonLd } from "@/components/site/JsonLd";
+import { Reveal } from "@/components/site/Reveal";
 import { ArrowUpRightIcon, MailIcon } from "@/components/ui/Icons";
 import { BOOKING_CONTACT, CONTACT_TOPICS } from "@data/site";
 import { UPCOMING_SHOW } from "@data/shows";
@@ -63,7 +64,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
 
       <section className="chapter chapter--chalk chapter--tight" aria-labelledby="contact-form-title">
         <div className="wrap contact-layout">
-          <div>
+          <Reveal>
             <div className="contact-direct">
               <span className="mono"><i className="dot" aria-hidden="true" /> Public contact</span>
               <h2>{BOOKING_CONTACT.label}</h2>
@@ -112,9 +113,9 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
                 <li><span className="mono">03</span> Nothing is confirmed until both sides agree in writing.</li>
               </ol>
             </div>
-          </div>
+          </Reveal>
 
-          <div className="contact-form-wrap">
+          <Reveal className="contact-form-wrap" delay={0.08}>
             <p className="mono">Contact form</p>
             <h2 id="contact-form-title">Start the conversation</h2>
             {cfg.configured ? (
@@ -130,7 +131,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
             <p className="mono contact-form__note" style={{ marginTop: 16 }}>
               The form uses a honeypot field and a timing check to block automated spam. For features and bookings, use the contact above.
             </p>
-          </div>
+          </Reveal>
         </div>
       </section>
     </>

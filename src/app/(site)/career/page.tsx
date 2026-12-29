@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { PageIntro } from "@/components/site/PageIntro";
 import { JsonLd } from "@/components/site/JsonLd";
+import { Reveal } from "@/components/site/Reveal";
 import { ArrowRightIcon } from "@/components/ui/Icons";
 import { TIMELINE, TIMELINE_YEARS, timelineForYear, STATS, type TimelineKind } from "@data/career";
 import { buildPageMetadata } from "@/lib/seo";
@@ -61,8 +62,8 @@ export default function CareerPage() {
                 <span>{timelineForYear(year).length} {timelineForYear(year).length === 1 ? "entry" : "entries"}</span>
               </div>
               <ol className="timeline">
-                {timelineForYear(year).map((e) => (
-                  <li key={e.id} className={`timeline__item timeline__item--${e.kind}`}>
+                {timelineForYear(year).map((e, i) => (
+                  <Reveal key={e.id} as="li" className={`timeline__item timeline__item--${e.kind}`} delay={Math.min(i, 5) * 0.05}>
                     <span className="timeline__date">{formatDate(e.date)}</span>
                     <span className="timeline__tag">{KIND_LABEL[e.kind]}</span>
                     <h3 className="timeline__title">{e.title}</h3>
@@ -74,7 +75,7 @@ export default function CareerPage() {
                         </Link>
                       </div>
                     )}
-                  </li>
+                  </Reveal>
                 ))}
               </ol>
             </div>

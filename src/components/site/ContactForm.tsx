@@ -25,7 +25,9 @@ export function ContactForm({ defaultTopic = "", mailto }: { defaultTopic?: stri
   }, []);
 
   useEffect(() => {
-    if (state.status === "success") successRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+    if (state.status !== "success") return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    successRef.current?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
   }, [state.status]);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -163,7 +165,7 @@ export function ContactForm({ defaultTopic = "", mailto }: { defaultTopic?: stri
       <div className="contact-form__foot">
         <p className="mono contact-form__note">Sending this form is an inquiry only. It does not confirm a booking or a collaboration.</p>
         <button type="submit" className="btn btn--crimson btn--big" disabled={pending}>
-          {pending ? "Sending…" : "Send message"} <ArrowRightIcon width={18} height={18} />
+          {pending ? (<><span className="btn-spinner" aria-hidden="true" />Sending…</>) : "Send message"} <ArrowRightIcon width={18} height={18} />
         </button>
       </div>
     </form>

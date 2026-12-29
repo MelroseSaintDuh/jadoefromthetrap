@@ -10,6 +10,7 @@ import { buildPageMetadata } from "@/lib/seo";
 import { breadcrumbJsonLd, musicAlbumJsonLd } from "@/lib/jsonld";
 import { formatDate } from "@/lib/format";
 import { PlayTrackButton } from "@/components/site/PlayTrackButton";
+import { Reveal } from "@/components/site/Reveal";
 
 export function generateStaticParams() {
   return RELEASES.map((r) => ({ slug: r.slug }));
@@ -86,7 +87,7 @@ export default async function ReleasePage({ params }: Params) {
 
         <section className="release-body">
           <div className="wrap release-body__grid">
-            <div className="release-block">
+            <Reveal className="release-block">
               <p className="index mono"><span>01</span> Release notes</p>
               <h2>About this release</h2>
               <p>{release.summary}</p>
@@ -132,10 +133,10 @@ export default async function ReleasePage({ params }: Params) {
                   </div>
                 </div>
               )}
-            </div>
+            </Reveal>
 
             <aside>
-              <div className="listen-card">
+              <Reveal className="listen-card" delay={0.08}>
                 <p className="mono">Listen on</p>
                 <h2>Play this release</h2>
                 <ul className="stream-list">
@@ -169,7 +170,7 @@ export default async function ReleasePage({ params }: Params) {
                     <p className="embed-note">Official Apple Music embed. If the player does not load, use the Apple Music link above.</p>
                   </>
                 )}
-              </div>
+              </Reveal>
             </aside>
           </div>
 
@@ -198,8 +199,8 @@ export default async function ReleasePage({ params }: Params) {
                 <Link href="/music" className="section-link">All {RELEASES.length} releases <ArrowRightIcon width={18} height={18} /></Link>
               </div>
               <div className="release-grid">
-                {related.map((r) => (
-                  <article key={r.slug} className="release-card">
+                {related.map((r, i) => (
+                  <Reveal key={r.slug} as="article" className="release-card" delay={Math.min(i, 4) * 0.05}>
                     <Link href={`/music/${r.slug}`} className="release-card__art" aria-label={`Open ${r.title}`}>
                       <Image src={r.artworkUrl} alt={`Cover art for ${r.title}`} fill sizes="(max-width: 540px) 92vw, 22vw" className="release-card__img" />
                       <span className="mono release-card__tag">{r.kind}</span>
@@ -211,7 +212,7 @@ export default async function ReleasePage({ params }: Params) {
                         <PlayTrackButton slug={r.slug} compact />
                       </div>
                     </div>
-                  </article>
+                  </Reveal>
                 ))}
               </div>
             </div>

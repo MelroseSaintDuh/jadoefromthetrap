@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { FOOTER_EXPLORE, SITE, SOCIALS } from "@data/site";
+import { Reveal } from "./Reveal";
 
 export function SiteFooter() {
   const year = new Date().getFullYear();
@@ -7,12 +8,12 @@ export function SiteFooter() {
     <footer className="site-footer">
       <div className="site-footer__inner">
         <div className="site-footer__top">
-          <div className="site-footer__brand">
+          <Reveal className="site-footer__brand">
             <span className="mono site-footer__kicker"><i className="dot" aria-hidden="true" /> From the trap</span>
             <p className="site-footer__wordmark">JADOE<br />FROMTHETRAP<span>.</span></p>
             <p className="site-footer__line">{SITE.tagline}</p>
-          </div>
-          <div className="site-footer__cols">
+          </Reveal>
+          <Reveal className="site-footer__cols" delay={0.08}>
             <div>
               <p className="mono site-footer__col-title">Explore</p>
               <ul>
@@ -41,13 +42,13 @@ export function SiteFooter() {
                 <li><Link href="/news">Release news</Link></li>
               </ul>
             </div>
-          </div>
+          </Reveal>
         </div>
 
-        <div className="site-footer__bottom">
+        <Reveal className="site-footer__bottom" delay={0.12}>
           <span className="mono">© {year} {SITE.name}. All rights reserved.</span>
           <span className="mono">Official website · <Link href="/contact">Contact</Link> · <Link href="/socials">All accounts</Link></span>
-        </div>
+        </Reveal>
       </div>
     </footer>
   );

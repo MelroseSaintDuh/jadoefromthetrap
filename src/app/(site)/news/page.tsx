@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { PageIntro } from "@/components/site/PageIntro";
 import { JsonLd } from "@/components/site/JsonLd";
+import { Reveal } from "@/components/site/Reveal";
 import { ArrowRightIcon } from "@/components/ui/Icons";
 import { NEWS, NEWS_TYPE_LABEL, NEWS_YEARS } from "@data/news";
 import { buildPageMetadata } from "@/lib/seo";
@@ -50,8 +51,8 @@ export default function NewsPage() {
                 <span>{NEWS.filter((n) => n.date.startsWith(String(year))).length} updates</span>
               </div>
               <div className="news-list">
-                {NEWS.filter((n) => n.date.startsWith(String(year))).map((n) => (
-                  <article key={n.id} className="news-item">
+                {NEWS.filter((n) => n.date.startsWith(String(year))).map((n, i) => (
+                  <Reveal key={n.id} as="article" className="news-item" delay={Math.min(i, 5) * 0.04}>
                     <div className="news-item__meta">
                       <span>{formatDate(n.date)}</span>
                       <span className={`news-item__type news-item__type--${n.type}`}>{NEWS_TYPE_LABEL[n.type]}</span>
@@ -67,7 +68,7 @@ export default function NewsPage() {
                         </div>
                       )}
                     </div>
-                  </article>
+                  </Reveal>
                 ))}
               </div>
             </div>

@@ -231,7 +231,14 @@ export function Hero({ slides, kicker, latestRelease, latestVideo, backgroundVid
       <p className="hero__rail mono" aria-hidden="true"><span>Hip-hop</span><span>Since 2022</span><span>Official site</span></p>
 
       <div className="hero__content">
-        <p className="hero__kicker mono"><span className="dot" aria-hidden="true" /> {kicker}</p>
+        <motion.p
+          className="hero__kicker mono"
+          initial={reduce ? false : { opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1], delay: 0.05 }}
+        >
+          <span className="dot" aria-hidden="true" /> {kicker}
+        </motion.p>
         <h1 className="hero__title">
           <span className="hero__line">
             <motion.span
@@ -272,7 +279,7 @@ export function Hero({ slides, kicker, latestRelease, latestVideo, backgroundVid
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.82 }}
         >
-          <div className="hero__still">
+          <div className="hero__still" key={index}>
             <span className="mono">Still {String(index + 1).padStart(2, "0")} / {String(safeSlides.length).padStart(2, "0")} — {active.kicker}</span>
             <p>{active.line}</p>
           </div>

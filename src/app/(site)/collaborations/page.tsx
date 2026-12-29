@@ -5,6 +5,7 @@ import { PageIntro } from "@/components/site/PageIntro";
 import { JsonLd } from "@/components/site/JsonLd";
 import { ArrowRightIcon, ArrowUpRightIcon } from "@/components/ui/Icons";
 import { PlayTrackButton } from "@/components/site/PlayTrackButton";
+import { Reveal } from "@/components/site/Reveal";
 import { FEATURES } from "@data/releases";
 import { COLLABORATORS, CREW_CREDITS, PRODUCTION_CREDITS } from "@data/collaborations";
 import { getVideo } from "@data/videos";
@@ -50,10 +51,10 @@ export default function CollaborationsPage() {
           </div>
 
           <div className="feature-grid">
-            {FEATURES.map((f) => {
+            {FEATURES.map((f, i) => {
               const video = f.videoSlug ? getVideo(f.videoSlug) : undefined;
               return (
-                <article key={f.slug} id={f.slug} className="feature-card">
+                <Reveal key={f.slug} as="article" id={f.slug} className="feature-card" delay={Math.min(i, 4) * 0.05}>
                   <div className="feature-card__art">
                     <Image src={f.artworkUrl} alt={`Cover art for ${f.albumTitle} by ${f.hostArtist}`} width={700} height={700} sizes="(max-width: 960px) 92vw, 300px" />
                   </div>
@@ -79,7 +80,7 @@ export default function CollaborationsPage() {
                       )}
                     </div>
                   </div>
-                </article>
+                </Reveal>
               );
             })}
           </div>
@@ -92,8 +93,8 @@ export default function CollaborationsPage() {
           </div>
 
           <div className="collab-list">
-            {COLLABORATORS.map((c) => (
-              <article key={c.slug} id={c.slug} className="collab-card">
+            {COLLABORATORS.map((c, i) => (
+              <Reveal key={c.slug} as="article" id={c.slug} className="collab-card" delay={Math.min(i, 4) * 0.05}>
                 <p className="mono collab-card__role">{c.role}</p>
                 <h3>{c.name}</h3>
                 <p>{c.summary}</p>
@@ -110,7 +111,7 @@ export default function CollaborationsPage() {
                     </li>
                   ))}
                 </ul>
-              </article>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -125,13 +126,13 @@ export default function CollaborationsPage() {
             </div>
           </div>
           <div className="crew-list">
-            {CREW_CREDITS.map((c) => (
-              <div key={c.name} className="crew-row">
+            {CREW_CREDITS.map((c, i) => (
+              <Reveal key={c.name} className="crew-row" delay={Math.min(i, 5) * 0.04}>
                 <strong>{c.name}</strong>
                 <span className="mono">{c.role}</span>
                 <p>{c.work}</p>
                 <Link href={`/videos/${c.videoSlug}`} className="text-link">Video <ArrowRightIcon width={12} height={12} /></Link>
-              </div>
+              </Reveal>
             ))}
           </div>
           {PRODUCTION_CREDITS.length > 0 && (
@@ -143,8 +144,8 @@ export default function CollaborationsPage() {
                 </div>
               </div>
               <div className="crew-list">
-                {PRODUCTION_CREDITS.map((c) => (
-                  <div key={`${c.releaseSlug}-${c.role}-${c.name}`} className="crew-row">
+                {PRODUCTION_CREDITS.map((c, i) => (
+                  <Reveal key={`${c.releaseSlug}-${c.role}-${c.name}`} className="crew-row" delay={Math.min(i, 5) * 0.04}>
                     <strong>{c.name}</strong>
                     <span className="mono">{c.role}</span>
                     <p>
@@ -155,7 +156,7 @@ export default function CollaborationsPage() {
                         Release <ArrowRightIcon width={12} height={12} />
                       </Link>
                     </div>
-                  </div>
+                  </Reveal>
                 ))}
               </div>
             </>

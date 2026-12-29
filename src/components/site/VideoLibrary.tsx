@@ -6,6 +6,7 @@ import type { VideoItem } from "@data/videos";
 import { VIDEO_CATEGORIES, VIDEO_CATEGORY_LABEL, videoThumbnail } from "@data/videos";
 import { formatDate } from "@/lib/format";
 import { VideoFacade } from "./VideoFacade";
+import { Reveal } from "./Reveal";
 import { ArrowRightIcon, ArrowUpRightIcon, SearchIcon } from "@/components/ui/Icons";
 
 export function VideoLibrary({ videos }: { videos: VideoItem[] }) {
@@ -63,8 +64,8 @@ export function VideoLibrary({ videos }: { videos: VideoItem[] }) {
         </div>
       ) : (
         <div className="video-grid">
-          {filtered.map((v) => (
-            <article key={v.slug} className="video-card">
+          {filtered.map((v, i) => (
+            <Reveal key={v.slug} as="article" className="video-card" delay={Math.min(i, 5) * 0.05}>
               <VideoFacade youtubeId={v.youtubeId} title={v.displayTitle} thumbnailUrl={videoThumbnail(v)} />
               <div className="video-card__meta">
                 <span className="mono video-card__cat">{VIDEO_CATEGORY_LABEL[v.category]}</span>
@@ -78,7 +79,7 @@ export function VideoLibrary({ videos }: { videos: VideoItem[] }) {
                   YouTube <ArrowUpRightIcon width={12} height={12} />
                 </a>
               </div>
-            </article>
+            </Reveal>
           ))}
         </div>
       )}

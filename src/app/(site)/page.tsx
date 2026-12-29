@@ -16,6 +16,7 @@ import { buildPageMetadata } from "@/lib/seo";
 import { musicGroupJsonLd } from "@/lib/jsonld";
 import { formatDate, formatYear } from "@/lib/format";
 import { PlayTrackButton } from "@/components/site/PlayTrackButton";
+import { CountUp } from "@/components/site/CountUp";
 
 export const metadata: Metadata = buildPageMetadata({
   path: "/",
@@ -91,9 +92,9 @@ export default function HomePage() {
               </Link>
             )}
             <dl className="stat-row">
-              <div><dt className="mono">Own releases</dt><dd>{STATS.ownReleases}</dd></div>
-              <div><dt className="mono">Videos indexed</dt><dd>{STATS.videos}</dd></div>
-              <div><dt className="mono">On record since</dt><dd>{STATS.firstYear}</dd></div>
+              <div><dt className="mono">Own releases</dt><dd><CountUp value={STATS.ownReleases} /></dd></div>
+              <div><dt className="mono">Videos indexed</dt><dd><CountUp value={STATS.videos} /></dd></div>
+              <div><dt className="mono">On record since</dt><dd><CountUp value={STATS.firstYear} /></dd></div>
             </dl>
           </Reveal>
         </div>
@@ -119,7 +120,7 @@ export default function HomePage() {
                   width={1000}
                   height={1000}
                   sizes="(max-width: 960px) 92vw, 44vw"
-                  className="home-feature__img"
+                  className="home-feature__img parallax-media parallax-media--cover"
                 />
               </Link>
               <span className="mono home-feature__stamp">Latest release</span>
@@ -234,7 +235,7 @@ export default function HomePage() {
                   width={1280}
                   height={720}
                   sizes="(max-width: 960px) 92vw, 44vw"
-                  className="home-story__img"
+                  className="home-story__img parallax-media"
                 />
                 <figcaption className="mono">Still from the official “{storyStill.displayTitle}” video · {storyStill.channel}</figcaption>
               </figure>

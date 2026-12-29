@@ -1,4 +1,6 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
+
+const delay = (seconds: number) => ({ "--d": `${seconds}s` }) as CSSProperties;
 
 export function PageIntro({
   index,
@@ -20,16 +22,16 @@ export function PageIntro({
   return (
     <section className={`page-intro page-intro--${theme}`}>
       <div className="wrap">
-        <p className="index mono"><span>{index}</span> {kicker}</p>
-        <h1 className="page-intro__title">{title}</h1>
-        <p className="page-intro__lead">{lead}</p>
+        <p className="index mono intro-in" style={delay(0.04)}><span>{index}</span> {kicker}</p>
+        <h1 className="page-intro__title intro-in" style={delay(0.12)}>{title}</h1>
+        <p className="page-intro__lead intro-in" style={delay(0.22)}>{lead}</p>
         {meta && meta.length > 0 && (
-          <div className="page-intro__meta mono">
+          <div className="page-intro__meta mono intro-in" style={delay(0.3)}>
             {meta.map((m) => <span key={m}>{m}</span>)}
           </div>
         )}
       </div>
-      {line && <p className="page-intro__line mono" aria-hidden="true">{line}</p>}
+      {line && <p className="page-intro__line mono intro-line" style={delay(0.4)} aria-hidden="true">{line}</p>}
     </section>
   );
 }

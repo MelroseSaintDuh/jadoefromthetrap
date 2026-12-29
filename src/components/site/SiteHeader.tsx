@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { NAV, SOCIALS } from "@data/site";
 import { cn } from "@/lib/format";
 import { ArrowUpRightIcon, CloseIcon } from "@/components/ui/Icons";
@@ -86,6 +86,8 @@ export function SiteHeader() {
         </button>
       </div>
 
+      <span className="site-header__progress" aria-hidden="true" />
+
       {open && (
         <div className="mobile-menu" id="mobile-menu">
           <div className="mobile-menu__inner">
@@ -98,6 +100,7 @@ export function SiteHeader() {
                       href={item.href}
                       ref={i === 0 ? firstLinkRef : undefined}
                       className="mobile-menu__link"
+                      style={{ "--i": i } as CSSProperties}
                       onClick={() => setOpen(false)}
                       aria-current={pathname === item.href ? "page" : undefined}
                     >
