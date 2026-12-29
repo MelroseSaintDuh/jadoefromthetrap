@@ -34,7 +34,7 @@ export const COLLABORATORS: Collaborator[] = [
     name: "Cache Capri",
     role: "Featured artist",
     summary:
-      "Three released collaborations between 2022 and 2026, plus an official visualizer for the 2026 single. Apple Music credits Cache Capri as a featured artist on each single.",
+      "Three released collaborations between 2022 and 2026, plus an official visualizer for the 2026 single. Cache Capri is credited as a featured artist on each single.",
     items: [
       {
         title: "TRAP SEASON (feat. Cache capri)",

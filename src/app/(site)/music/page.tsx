@@ -9,12 +9,13 @@ import { STATS } from "@data/career";
 import { buildPageMetadata } from "@/lib/seo";
 import { musicGroupJsonLd } from "@/lib/jsonld";
 import { formatDate } from "@/lib/format";
+import { PlayTrackButton } from "@/components/site/PlayTrackButton";
 
 export const metadata: Metadata = buildPageMetadata({
   path: "/music",
   title: "Music — Full discography",
   description:
-    "Every JadoeFromTheTrap single and freestyle from 2022 to 2026 with cover art, verified release dates, label credits, durations and links to Apple Music and Spotify.",
+    "Every JadoeFromTheTrap single and freestyle from 2022 to 2026 with cover art, release dates, label credits, durations, playable previews and links to Apple Music and Spotify.",
 });
 
 export default function MusicPage() {
@@ -25,7 +26,7 @@ export default function MusicPage() {
         index="02"
         kicker="Music"
         title={<>The <em>catalogue.</em></>}
-        lead={`Every own release on record: ${STATS.ownReleases} singles${STATS.freestyles ? ` and freestyles` : ""} from ${STATS.firstYear} to ${STATS.latestYear}. Dates, durations and label credits come from Apple Music. Tap any cover for the release page.`}
+        lead={`Every own release: ${STATS.ownReleases} singles${STATS.freestyles ? ` and freestyles` : ""} from ${STATS.firstYear} to ${STATS.latestYear}. Tap play on any cover to hear a 30-second preview, or tap the cover for the release page.`}
         meta={[`${STATS.ownReleases} own releases`, `${STATS.featureAppearances} featured appearances`, "Apple Music · Spotify"]}
         line="Discography"
       />
@@ -57,6 +58,7 @@ export default function MusicPage() {
                   <h3 style={{ color: "var(--chalk)" }}><Link href={`/collaborations#${f.slug}`} style={{ color: "inherit" }}>{f.trackTitle}</Link></h3>
                   <p className="mono release-card__meta" style={{ color: "var(--chalk-muted)" }}>{formatDate(f.releaseDate)} · {f.hostArtist} · {f.duration}</p>
                   <div className="release-card__links">
+                    <PlayTrackButton slug={f.slug} compact className="play-chip play-chip--light" />
                     <Link href={`/collaborations#${f.slug}`} className="text-link text-link--light">Collaboration page</Link>
                     <a href={f.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-link text-link--light">
                       Apple Music <ArrowUpRightIcon width={12} height={12} />
@@ -65,14 +67,6 @@ export default function MusicPage() {
                 </div>
               </article>
             ))}
-          </div>
-          <div className="note-box">
-            <span className="mono">How this list is kept</span>
-            <p>
-              Each release links to its Apple Music page. Spotify is listed only where the album page was verified. Producer and engineer
-              credits appear where a public source carries them: three releases, from Shazam song pages. No other production, writing or
-              session credits were found.
-            </p>
           </div>
         </div>
       </section>

@@ -11,16 +11,16 @@ Next.js (App Router) + TypeScript + plain CSS site for the hip-hop artist JadoeF
 | --- | --- |
 | `/` | Home: hero stills, artist identity, latest single, catalogue preview, video archive preview, career milestones, booking CTA |
 | `/music` | Full discography from `data/releases.ts` with filters by year / collaborations / freestyles and search |
-| `/music/[slug]` | Release page: cover art, verified facts (date, label credit, duration, featured artists, producer/engineer credit where published), Apple Music embed, listening links, matching video |
+| `/music/[slug]` | Release page: cover art, facts (date, label credit, duration, featured artists, producer/engineer credit where published), Play preview button, Apple Music embed, listening links, matching video |
 | `/videos` | Video archive from `data/videos.ts` with category filters and search; YouTube facades load only on click |
 | `/videos/[slug]` | Video page with the YouTube embed, exact title, credits, channel and related links |
 | `/career` | Dated career timeline generated from releases, videos, features and shows |
 | `/collaborations` | Featured appearances (HBK Dinero, Vic Taur), collaborators (Cache Capri, Lil Kurr, BuggUp, CelNoLackin, SMYKEENO), crew credits and producer/engineer credits |
-| `/gallery` | Official cover art, official video thumbnails and interview stills, each credited and linked to source |
-| `/about` | Biography written only from verified public records, plus a fact sheet |
-| `/news` | Dated news list generated from releases, videos, features, interviews and announced shows, each linked to source |
+| `/gallery` | Official cover art, official video thumbnails and interview stills |
+| `/about` | Short biography, a note on the 2026 4x4 Productions interview, and a fact sheet |
+| `/news` | Dated news list generated from releases, videos, features, interviews and announced shows |
 | `/contact` | Public features and bookings contact from her Instagram bio, plus the contact form (Resend) with validation, honeypot and timing check; mailto fallback when the inbox is not configured |
-| `/socials` | Verified official accounts and streaming profiles, plus the public features and bookings contact |
+| `/socials` | Official accounts and streaming profiles, plus the public features and bookings contact |
 | `/sitemap.xml`, `/robots.txt`, `/opengraph-image` | Generated SEO routes |
 | `/api/health` | Configuration status, no secrets |
 | `/api/contact` | `POST` contact endpoint |
@@ -35,7 +35,8 @@ All content lives in typed files under `data/`. Components never hard-code relea
 | `data/releases.ts` | `RELEASES` (own singles) and `FEATURES` (featured appearances). Add a new release here. |
 | `data/videos.ts` | `VIDEOS` (music videos, visualizer, mic performance, official audio, interviews). Add a new video here. |
 | `data/collaborations.ts` | `COLLABORATORS`, `CREW_CREDITS`, and `PRODUCTION_CREDITS` (derived from `Release.credits`) |
-| `data/shows.ts` | `SHOWS`: dated live shows with the post that announced them (add a new show here) |
+| `data/shows.ts` | `SHOWS`: dated live shows (add a new show here) |
+| `data/player.ts` | `PLAYER_TRACKS`: playable 30-second Apple Music preview clips for the persistent player, with each track's own Apple Music link (generated once from the iTunes lookup API on 29 December 2026) |
 | `data/gallery.ts` | Gallery derived from releases, features and videos |
 | `data/news.ts` | News derived from releases, videos, features and shows |
 | `data/career.ts` | Timeline derived from releases, videos, features and shows + `STATS` |
@@ -44,6 +45,12 @@ All content lives in typed files under `data/`. Components never hard-code relea
 News, career timeline, gallery and stats are **derived** from the release/video/feature/show records, so adding one row to `data/releases.ts`, `data/videos.ts` or `data/shows.ts` updates Music, Videos, Career, News, Gallery, Home and the sitemap together. Producer and engineer credits live on the release record (`credits`), so the release page and the Collaborations page read the same entry.
 
 Cover art and thumbnails are hotlinked from Apple Music (`is1-ssl.mzstatic.com`) and YouTube (`i.ytimg.com`), allowed in `next.config.ts`. If an image is unavailable, a card still shows its title, metadata and links; no stock or generated portrait is used.
+
+## Persistent music player
+
+One player is mounted once in `src/app/(site)/layout.tsx` (`MusicPlayerProvider` in `src/components/site/Player.tsx`), so it stays fixed at the bottom of every page and keeps playing across client-side navigation. It has one `Audio` element for the whole site. Nothing loads or plays until the visitor presses play. The bar has play/pause, previous/next, a progress bar with seek, current time and duration, mute and volume, a track list panel with search, and a collapse button (useful on mobile). It has safe-area padding for iPhone and the page adds bottom padding so content is not hidden behind it.
+
+Audio comes from `data/player.ts`: the official 30-second preview clips from Apple's public iTunes lookup API (`previewUrl`), streamed from Apple's servers. No audio is hosted here. All 19 own releases and both featured appearances have a preview. `Play` buttons on release cards, release pages, the Home hero and the Music page load that track in the player; when nothing is loaded the bar shows a `Play latest` control. Clips are labelled `Preview` in the bar and track list.
 
 ## Contact form and environment variables
 
@@ -93,6 +100,8 @@ npm run check:links               # opens every sitemap route + every external l
 Per-page `title`, `description`, canonical URL, Open Graph and Twitter cards via `buildPageMetadata` in `src/lib/seo.ts`. JSON-LD (`MusicGroup`, `MusicAlbum`/`MusicRecording`, `VideoObject`, `BreadcrumbList`) via `src/lib/jsonld.ts`. `sitemap.xml` and `robots.txt` are generated in `src/app/sitemap.ts` and `src/app/robots.ts`; the Open Graph image is generated in `src/app/opengraph-image.tsx`.
 
 ## Sources and content policy
+
+Sources are no longer shown in the public interface. The site reads as an official artist site: no source notes, source labels or source-link rows are rendered. The source fields in `data/` are kept for maintenance, and the notes below record where each fact came from. User-facing links stay: listen links to Apple Music, Spotify and the other streaming services, watch-on-YouTube links, social links, the interview links on the About note and the show link.
 
 - **Releases:** Apple Music / iTunes public catalogue for artist `1634685371` (release dates, durations, label credits, artwork, track IDs). Spotify links only where the album page was verified. The 2026 singles "Exotic", "Doing Enough" and "Stay In Ya Lane" carry the copyright line "FROMTHETRAP Ent // Untitledexport Records"; earlier singles credit "4117098 Records DK".
 - **Featured appearances:** "Show me dat (feat. SMYKEENO & JadoeFromTheTrap)" by Vic Taur, album *Upcoming Industry Plant* (10 Nov 2025); "Presidental (feat. JadoeFromTheTrap)" by HBK Dinero, album *Better Days* (25 Sep 2026).

@@ -6,6 +6,7 @@ import { useMemo, useState } from "react";
 import type { Release } from "@data/releases";
 import { formatDate } from "@/lib/format";
 import { ArrowUpRightIcon, SearchIcon } from "@/components/ui/Icons";
+import { PlayTrackButton } from "./PlayTrackButton";
 
 type Filter = "all" | "features" | "freestyle" | string;
 
@@ -110,6 +111,7 @@ export function MusicLibrary({ releases }: { releases: Release[] }) {
                   {formatDate(r.releaseDate)} · {r.duration}
                 </p>
                 <div className="release-card__links">
+                  <PlayTrackButton slug={r.slug} compact />
                   <Link href={`/music/${r.slug}`} className="text-link">Details</Link>
                   {r.links.map((l) => (
                     <a key={l.platform} href={l.url} target="_blank" rel="noopener noreferrer" className="text-link">

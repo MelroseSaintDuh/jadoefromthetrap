@@ -9,6 +9,7 @@ import { getVideo, videoThumbnail } from "@data/videos";
 import { buildPageMetadata } from "@/lib/seo";
 import { breadcrumbJsonLd, musicAlbumJsonLd } from "@/lib/jsonld";
 import { formatDate } from "@/lib/format";
+import { PlayTrackButton } from "@/components/site/PlayTrackButton";
 
 export function generateStaticParams() {
   return RELEASES.map((r) => ({ slug: r.slug }));
@@ -75,6 +76,9 @@ export default async function ReleasePage({ params }: Params) {
                   <span className="fact">{release.artists.join(" · ")}</span>
                   <span className="fact">{release.label.replace(/^℗\s*/, "")}</span>
                 </div>
+                <div className="release-hero__actions">
+                  <PlayTrackButton slug={release.slug} className="btn btn--crimson play-btn" />
+                </div>
               </div>
             </div>
           </div>
@@ -99,15 +103,10 @@ export default async function ReleasePage({ params }: Params) {
                     <dt>{c.role}</dt>
                     <dd>
                       {c.name}
-                      {c.detail ? ` — ${c.detail}` : ""} ·{" "}
-                      <a href={c.sourceUrl} target="_blank" rel="noopener noreferrer">{c.sourceLabel} credit ↗</a>
+                      {c.detail ? ` — ${c.detail}` : ""}
                     </dd>
                   </div>
                 ))}
-                <div>
-                  <dt>Source</dt>
-                  <dd><a href={release.sourceUrl} target="_blank" rel="noopener noreferrer">Apple Music release page ↗</a></dd>
-                </div>
                 {video && (
                   <div>
                     <dt>Video</dt>
@@ -208,6 +207,9 @@ export default async function ReleasePage({ params }: Params) {
                     <div className="release-card__body">
                       <h3><Link href={`/music/${r.slug}`}>{r.title}</Link></h3>
                       <p className="mono release-card__meta">{formatDate(r.releaseDate)} · {r.duration}</p>
+                      <div className="release-card__links">
+                        <PlayTrackButton slug={r.slug} compact />
+                      </div>
                     </div>
                   </article>
                 ))}

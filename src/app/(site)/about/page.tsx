@@ -12,9 +12,9 @@ import { breadcrumbJsonLd, musicGroupJsonLd } from "@/lib/jsonld";
 
 export const metadata: Metadata = buildPageMetadata({
   path: "/about",
-  title: "About — Biography from verified public records",
+  title: "About — Biography, music and videos",
   description:
-    "Who is JadoeFromTheTrap? A biography built only from verified public records: the singles catalogue, official videos, label credits, collaborators and published interviews.",
+    "Who is JadoeFromTheTrap? A short biography: the singles catalogue, official videos, label credits, collaborators and published interviews.",
 });
 
 export default function AboutPage() {
@@ -34,8 +34,8 @@ export default function AboutPage() {
         index="07"
         kicker="About"
         title={<>Who is <em>Jadoe?</em></>}
-        lead="A biography written only from public records: the streaming catalogue, official videos, label credits on releases and interviews published by 4x4 Productions. No hometown, birth date or personal history is stated because no public source confirmed them."
-        meta={["Hip-hop / rap", `On record since ${STATS.firstYear}`, "Verified facts only"]}
+        lead="A short biography: the music, the videos, the label credits on her releases and her collaborators."
+        meta={["Hip-hop / rap", `On record since ${STATS.firstYear}`, "Biography"]}
         line="Biography"
       />
 

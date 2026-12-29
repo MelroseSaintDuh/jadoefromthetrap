@@ -44,15 +44,6 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="site-footer__transmission">
-          <p className="mono">Source notes</p>
-          <p>
-            Music data comes from Apple Music and the artist&apos;s public singles catalogue; Spotify links are added where the album page was verified.
-            Videos and thumbnails come from the official JadoeFromTheTrap YouTube channel and the publishing channels credited on each page.
-            Cover art is hotlinked from Apple Music with credit. Every release, video and news entry links back to its source.
-          </p>
-        </div>
-
         <div className="site-footer__bottom">
           <span className="mono">© {year} {SITE.name}. All rights reserved.</span>
           <span className="mono">Official website · <Link href="/contact">Contact</Link> · <Link href="/socials">All accounts</Link></span>

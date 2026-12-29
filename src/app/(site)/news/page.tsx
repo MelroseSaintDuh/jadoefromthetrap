@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { PageIntro } from "@/components/site/PageIntro";
 import { JsonLd } from "@/components/site/JsonLd";
-import { ArrowRightIcon, ArrowUpRightIcon } from "@/components/ui/Icons";
+import { ArrowRightIcon } from "@/components/ui/Icons";
 import { NEWS, NEWS_TYPE_LABEL, NEWS_YEARS } from "@data/news";
 import { buildPageMetadata } from "@/lib/seo";
 import { breadcrumbJsonLd } from "@/lib/jsonld";
@@ -12,7 +12,7 @@ export const metadata: Metadata = buildPageMetadata({
   path: "/news",
   title: "News — Release announcements and career updates",
   description:
-    "Dated JadoeFromTheTrap news: single releases, official videos, featured appearances, interviews and announced shows, each linked to the official source.",
+    "Dated JadoeFromTheTrap news: single releases, official videos, featured appearances, interviews and announced shows.",
 });
 
 export default function NewsPage() {
@@ -30,8 +30,8 @@ export default function NewsPage() {
         index="08"
         kicker="News"
         title={<>Release <em>wire.</em></>}
-        lead="Every dated update in one list: new singles, official videos, featured appearances, published interviews and announced shows. Each entry links to the release page on this site and to the source that documents it."
-        meta={[`${NEWS.length} entries`, `Years ${NEWS_YEARS[NEWS_YEARS.length - 1]}–${NEWS_YEARS[0]}`, "Sources linked on each item"]}
+        lead="Every dated update in one list: new singles, official videos, featured appearances, published interviews and announced shows."
+        meta={[`${NEWS.length} entries`, `Years ${NEWS_YEARS[NEWS_YEARS.length - 1]}–${NEWS_YEARS[0]}`, "Releases · Videos · Shows"]}
         line="News wire"
       />
 
@@ -59,16 +59,13 @@ export default function NewsPage() {
                     <div className="news-item__body">
                       <h2>{n.title}</h2>
                       <p>{n.summary}</p>
-                      <div className="news-item__links">
-                        {n.href && (
+                      {n.href && (
+                        <div className="news-item__links">
                           <Link href={n.href} className="text-link">
                             Open on this site <ArrowRightIcon width={13} height={13} />
                           </Link>
-                        )}
-                        <a href={n.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-link">
-                          {n.sourceLabel} source <ArrowUpRightIcon width={12} height={12} />
-                        </a>
-                      </div>
+                        </div>
+                      )}
                     </div>
                   </article>
                 ))}

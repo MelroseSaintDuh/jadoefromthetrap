@@ -38,10 +38,10 @@ export const SHOWS: ShowEvent[] = [
     dateLabel: "Thursday, 7 January 2027",
     announcedLabel: "26 December 2026",
     summary:
-      "JadoeFromTheTrap will perform live in Brooklyn, NY for @mor.bookingsagency on Thursday, 7 January 2027 at @patsypavillion. The post credits @lifeofsmorris with the booking, alongside @mor.bookingsagency. It lists a special appearance by @lifeofsmorris, @__kitkatkait, @yunnostra and more, and is sponsored by @soundestatestudios. For performance interest, the post points to @mor.bookingsagency or @lifeofsmorris.",
+      "JadoeFromTheTrap will perform live in Brooklyn, NY for @mor.bookingsagency on Thursday, 7 January 2027 at @patsypavillion. @lifeofsmorris is credited with the booking, alongside @mor.bookingsagency. Special appearance by @lifeofsmorris, @__kitkatkait, @yunnostra and more. Sponsored by @soundestatestudios. For performance interest, contact @mor.bookingsagency or @lifeofsmorris.",
     credits: [
       "Performing live for @mor.bookingsagency on Thursday, 7 January 2027",
-      "Venue named in the post: @patsypavillion",
+      "Venue: @patsypavillion",
       "Booking credited to @lifeofsmorris, alongside @mor.bookingsagency",
       "Special appearance by @lifeofsmorris, @__kitkatkait, @yunnostra and more",
       "Sponsored by @soundestatestudios",

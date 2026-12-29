@@ -4,7 +4,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { GALLERY_KIND_LABEL, type GalleryItem, type GalleryKind } from "@data/gallery";
-import { ArrowUpRightIcon } from "@/components/ui/Icons";
 
 const KINDS: GalleryKind[] = ["artwork", "still", "press"];
 
@@ -41,7 +40,7 @@ export function GalleryGrid({ items }: { items: GalleryItem[] }) {
       <div className="gallery-grid">
         {filtered.map((g) => (
           <figure key={g.id} className="gallery-card">
-            <a href={g.sourceUrl} target="_blank" rel="noopener noreferrer" className={g.kind === "artwork" ? "gallery-card__frame" : "gallery-card__frame gallery-card__frame--wide"} aria-label={`Open the official source for ${g.title}`}>
+            <div className={g.kind === "artwork" ? "gallery-card__frame" : "gallery-card__frame gallery-card__frame--wide"}>
               <Image
                 src={g.image}
                 alt={g.alt}
@@ -50,16 +49,12 @@ export function GalleryGrid({ items }: { items: GalleryItem[] }) {
                 className="gallery-card__img"
               />
               <span className="gallery-card__kind">{GALLERY_KIND_LABEL[g.kind]}</span>
-            </a>
+            </div>
             <figcaption className="gallery-card__body">
               <h3>{g.title}</h3>
               <p className="gallery-card__meta">{g.meta}</p>
-              <p className="gallery-card__credit">{g.credit}</p>
               <div className="gallery-card__links">
                 {g.href && <Link href={g.href} className="text-link">Open page</Link>}
-                <a href={g.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-link">
-                  Source <ArrowUpRightIcon width={12} height={12} />
-                </a>
               </div>
             </figcaption>
           </figure>

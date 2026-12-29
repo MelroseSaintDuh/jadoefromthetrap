@@ -76,7 +76,7 @@ export const VIDEOS: VideoItem[] = [
     official: true,
     credits: [],
     description:
-      "Official music video published on the JadoeFromTheTrap channel on 22 October 2022. No separate streaming release is listed in the Apple Music catalogue.",
+      "Official music video published on the JadoeFromTheTrap channel on 22 October 2022.",
     sourceUrl: yt("C9SsUxJys2M"),
   },
   {
@@ -91,7 +91,7 @@ export const VIDEOS: VideoItem[] = [
     official: true,
     credits: [],
     description:
-      "Freestyle video published on the JadoeFromTheTrap channel on 27 May 2023. Listed as a video only; not in the Apple Music single catalogue.",
+      "Freestyle video published on the JadoeFromTheTrap channel on 27 May 2023.",
     sourceUrl: yt("3vEo06_zOC0"),
   },
   {
@@ -138,7 +138,7 @@ export const VIDEOS: VideoItem[] = [
     official: true,
     credits: [],
     description:
-      "Official music video published on the JadoeFromTheTrap channel on 15 June 2024. Listed as a video only; no matching single appears in the Apple Music catalogue.",
+      "Official music video published on the JadoeFromTheTrap channel on 15 June 2024.",
     sourceUrl: yt("AexylzBC6Vs"),
     thumbnailUrl: ytThumb("AexylzBC6Vs", "hqdefault"),
   },

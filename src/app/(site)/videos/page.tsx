@@ -26,14 +26,6 @@ export default function VideosPage() {
       <section className="chapter chapter--chalk chapter--tight" aria-label="Video archive">
         <div className="wrap">
           <VideoLibrary videos={VIDEOS_NEWEST_FIRST} />
-          <div className="note-box">
-            <span className="mono">Credits &amp; sources</span>
-            <p>
-              Videos are embedded from YouTube with <span className="mono">youtube-nocookie.com</span> and only load after you press play.
-              Upload dates come from the official channel feed or the watch page. Credits are shown exactly as published in each video title
-              or description. Videos published on other channels link back to those channels.
-            </p>
-          </div>
         </div>
       </section>
     </>

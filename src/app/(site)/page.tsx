@@ -15,6 +15,7 @@ import { UPCOMING_SHOW } from "@data/shows";
 import { buildPageMetadata } from "@/lib/seo";
 import { musicGroupJsonLd } from "@/lib/jsonld";
 import { formatDate, formatYear } from "@/lib/format";
+import { PlayTrackButton } from "@/components/site/PlayTrackButton";
 
 export const metadata: Metadata = buildPageMetadata({
   path: "/",
@@ -71,7 +72,6 @@ export default function HomePage() {
             <p className="home-lead__para">
               JadoeFromTheTrap is a hip-hop artist with {STATS.ownReleases} singles on the public streaming catalogue and{" "}
               {STATS.videos} videos on record. The music runs from the 2022 debut “Get it & go” to the December 2026 single “Stay In Ya Lane”.
-              Every release, video and feature on this site links to the official source it came from.
             </p>
             {latestNews && (
               <Link href="/news" className="home-lead__notice">
@@ -119,6 +119,7 @@ export default function HomePage() {
               <h3 className="display home-feature__title">{latest.shortTitle}</h3>
               <p className="home-feature__desc">{latest.summary}</p>
               <div className="home-feature__actions">
+                <PlayTrackButton slug={latest.slug} className="btn btn--ink play-btn" />
                 {appleLink && (
                   <a href={appleLink.url} target="_blank" rel="noopener noreferrer" className="btn btn--crimson">
                     <PlayIcon width={15} height={15} /> Listen on Apple Music

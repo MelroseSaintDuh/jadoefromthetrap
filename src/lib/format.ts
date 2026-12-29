@@ -20,6 +20,14 @@ export function formatYear(value: string | null | undefined): string {
   return String(d.getUTCFullYear());
 }
 
+/** Formats a number of seconds as m:ss for the music player. */
+export function formatSeconds(seconds: number | null | undefined): string {
+  const total = Math.max(0, Math.floor(seconds || 0));
+  const m = Math.floor(total / 60);
+  const s = total % 60;
+  return `${m}:${String(s).padStart(2, "0")}`;
+}
+
 export function formatDuration(ms: number | null | undefined): string {
   if (!ms || ms <= 0) return "";
   const total = Math.round(ms / 1000);

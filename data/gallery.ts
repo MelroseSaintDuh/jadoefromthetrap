@@ -19,7 +19,6 @@ export interface GalleryItem {
   meta: string;
   image: string;
   alt: string;
-  credit: string;
   sourceUrl: string;
   href?: string;
 }
@@ -38,7 +37,6 @@ export const GALLERY: GalleryItem[] = [
     meta: `${r.kind} · ${r.releaseDate.slice(0, 4)}`,
     image: r.artworkUrl,
     alt: `Official cover art for “${r.shortTitle}” by JadoeFromTheTrap`,
-    credit: "Cover art via Apple Music",
     sourceUrl: r.sourceUrl,
     href: `/music/${r.slug}`,
   })),
@@ -49,7 +47,6 @@ export const GALLERY: GalleryItem[] = [
     meta: `Featured appearance · ${f.hostArtist}`,
     image: f.artworkUrl,
     alt: `Cover art for “${f.albumTitle}” by ${f.hostArtist}, featuring JadoeFromTheTrap on “${f.trackTitle}”`,
-    credit: `Cover art via Apple Music`,
     sourceUrl: f.sourceUrl,
     href: "/collaborations",
   })),
@@ -60,7 +57,6 @@ export const GALLERY: GalleryItem[] = [
     meta: `${v.channel} · ${v.uploadDate.slice(0, 4)}`,
     image: videoThumbnail(v),
     alt: `Official thumbnail for “${v.displayTitle}” from the ${v.channel} video`,
-    credit: `Thumbnail via ${v.channel} on YouTube`,
     sourceUrl: v.sourceUrl,
     href: `/videos/${v.slug}`,
   })),

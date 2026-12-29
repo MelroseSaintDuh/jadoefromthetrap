@@ -28,7 +28,7 @@ export const SITE = {
   wordmarkBottom: "FROMTHETRAP",
   tagline: "Hip-hop from the trap. Singles, videos and features since 2022.",
   description:
-    "Official website for JadoeFromTheTrap: full discography, official music videos, career timeline, collaborations, gallery, news and booking contact. Every entry links to its source.",
+    "Official website for JadoeFromTheTrap: full discography with playable previews, official music videos, career timeline, collaborations, gallery, news and booking contact.",
   keywords: [
     "JadoeFromTheTrap",
     "Jadoe From The Trap",
@@ -87,7 +87,7 @@ export const SOCIALS: SocialAccount[] = [
     platform: "Instagram",
     handle: "@jadoefromthetrap_",
     url: "https://www.instagram.com/jadoefromthetrap_/",
-    note: "Display name TRAAAAP, category Artist. About 17.9K followers and 80 posts (seen 29 December 2026). Pinned posts include the full “Okay!” mic performance and the TracksondaTrack episode 720 performance. The bio also lists the features and bookings contact and links Threads.",
+    note: "Artist page: about 17.9K followers and 80 posts. Pinned posts include the full “Okay!” mic performance and the TracksondaTrack episode 720 performance.",
     sourceUrl: "https://www.instagram.com/jadoefromthetrap_/",
     primary: true,
   },
@@ -95,7 +95,7 @@ export const SOCIALS: SocialAccount[] = [
     platform: "Threads",
     handle: "@jadoefromthetrap_",
     url: "https://www.threads.com/@jadoefromthetrap_",
-    note: "Linked from her Instagram bio.",
+    note: "Threads profile: TRAAAAP (@jadoefromthetrap_).",
     sourceUrl: "https://www.instagram.com/jadoefromthetrap_/",
   },
   {
@@ -126,7 +126,7 @@ export const SOCIALS: SocialAccount[] = [
     platform: "Amazon Music",
     handle: "JadoeFromTheTrap",
     url: "https://music.amazon.com/artists/B0B6M9Y8CJ/jadoefromthetrap",
-    note: "Artist store page supplied by the owner.",
+    note: "Artist store page.",
     sourceUrl: "https://music.amazon.com/artists/B0B6M9Y8CJ/jadoefromthetrap",
     primary: true,
   },

@@ -10,7 +10,7 @@ export const metadata: Metadata = buildPageMetadata({
   path: "/socials",
   title: "Socials — Official accounts and streaming profiles",
   description:
-    "Verified official JadoeFromTheTrap accounts — Instagram, Threads, YouTube, Spotify, Apple Music, Amazon Music, Audiomack and Beatport — plus the public features and bookings contact.",
+    "Official JadoeFromTheTrap accounts — Instagram, Threads, YouTube, Spotify, Apple Music, Amazon Music, Audiomack and Beatport — plus the features and bookings contact.",
 });
 
 export default function SocialsPage() {
@@ -28,8 +28,8 @@ export default function SocialsPage() {
         index="10"
         kicker="Socials"
         title={<>Official <em>accounts.</em></>}
-        lead="Direct links to the accounts and streaming profiles that were verified while building this site. Each card opens the official page in a new tab. No other accounts are linked."
-        meta={[`${SOCIALS.length} verified links`, "Instagram · Threads · YouTube · Streaming"]}
+        lead="Official accounts and streaming profiles. Each card opens the page in a new tab."
+        meta={[`${SOCIALS.length} links`, "Instagram · Threads · YouTube · Streaming"]}
         line="Channels"
       />
 
@@ -50,8 +50,8 @@ export default function SocialsPage() {
               <span className="mono"><i className="dot" aria-hidden="true" /> {BOOKING_CONTACT.label}</span>
               <h2>Features &amp; bookings contact</h2>
               <p>
-                Her own Instagram bio lists this contact for features and bookings (seen 29 December 2026):
-                Instagram <strong>{BOOKING_CONTACT.instagramHandle}</strong> or email <strong>{BOOKING_CONTACT.email}</strong>.
+                Contact for features and bookings: Instagram <strong>{BOOKING_CONTACT.instagramHandle}</strong> or email{" "}
+                <strong>{BOOKING_CONTACT.email}</strong>.
               </p>
             </div>
             <div className="booking-contact__links">
@@ -62,16 +62,6 @@ export default function SocialsPage() {
                 <MailIcon width={15} height={15} /> {BOOKING_CONTACT.email}
               </a>
             </div>
-          </div>
-
-          <div className="note-box">
-            <span className="mono">How the accounts were verified</span>
-            <p>
-              Instagram, YouTube, Spotify, Apple Music, Amazon Music and Audiomack were opened in a browser during the build. The Threads
-              account and the features and bookings contact are taken from her Instagram bio. Beatport lists the 2026 singles under the
-              FROMTHETRAP Ent // Untitledexport Records label page. If an account is not on this page, it was not confirmed as official. No
-              TikTok, X or Genius account is listed because none was verified.
-            </p>
           </div>
         </div>
       </section>

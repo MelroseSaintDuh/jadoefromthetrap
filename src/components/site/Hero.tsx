@@ -5,7 +5,8 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { cn } from "@/lib/format";
-import { ArrowRightIcon, ArrowUpRightIcon, PlayIcon } from "@/components/ui/Icons";
+import { ArrowRightIcon, ArrowUpRightIcon } from "@/components/ui/Icons";
+import { PlayTrackButton } from "./PlayTrackButton";
 
 export interface HeroSlide {
   image: string;
@@ -118,8 +119,15 @@ export function Hero({ slides, kicker, latestRelease, latestVideo }: HeroProps) 
           </div>
           <div className="hero__actions">
             {latestRelease && (
-              <Link href={`/music/${latestRelease.slug}`} className="btn btn--gold">
-                <PlayIcon width={15} height={15} /> New: {latestRelease.title.replace(/\s*\(feat\..*\)$/i, "")}
+              <PlayTrackButton
+                slug={latestRelease.slug}
+                className="btn btn--gold play-btn"
+                label={`Play latest: ${latestRelease.title.replace(/\s*\(feat\..*\)$/i, "")}`}
+              />
+            )}
+            {latestRelease && (
+              <Link href={`/music/${latestRelease.slug}`} className="btn btn--ghost-light">
+                New release <ArrowRightIcon width={15} height={15} />
               </Link>
             )}
             {latestVideo && (

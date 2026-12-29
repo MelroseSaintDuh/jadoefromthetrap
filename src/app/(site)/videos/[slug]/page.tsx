@@ -78,9 +78,6 @@ export default async function VideoPage({ params }: Params) {
                 {video.credits.length > 0 && (
                   <p style={{ marginTop: 10 }}><strong style={{ display: "inline", marginRight: 6 }}>Credits:</strong>{video.credits.join(" · ")}</p>
                 )}
-                <p className="mono" style={{ marginTop: 12, fontSize: 11, color: "var(--chalk-muted)" }}>
-                  Exact title on YouTube: “{video.title}”
-                </p>
               </div>
               <div className="watch__source">
                 <a href={video.sourceUrl} target="_blank" rel="noopener noreferrer" className="btn btn--gold">

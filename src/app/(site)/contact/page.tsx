@@ -17,7 +17,7 @@ export const metadata: Metadata = buildPageMetadata({
   path: "/contact",
   title: "Contact — Booking, business, press and collaborations",
   description:
-    "Contact JadoeFromTheTrap about bookings, business, press and music collaborations. Features and bookings contact from her Instagram bio, plus a message form that validates input and blocks spam.",
+    "Contact JadoeFromTheTrap about bookings, business, press and music collaborations. Features and bookings contact, plus a message form.",
 });
 
 const TOPIC_COPY: Record<string, string> = {
@@ -56,7 +56,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
         index="09"
         kicker="Contact"
         title={<>Send the <em>brief.</em></>}
-        lead="For features and bookings, her own Instagram bio lists a direct contact below. For business, press and music collaborations, choose a topic, include the details that matter and send. Messages are delivered to the configured inbox; nothing is agreed until you get a reply."
+        lead="For features and bookings, use the direct contact below. For business, press and music collaborations, choose a topic, include the details that matter and send. Nothing is agreed until you get a reply."
         meta={[BOOKING_CONTACT.label, "Business", "Press", "Collaboration"]}
         line="Contact"
       />
@@ -65,10 +65,10 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
         <div className="wrap contact-layout">
           <div>
             <div className="contact-direct">
-              <span className="mono"><i className="dot" aria-hidden="true" /> Public contact · from her Instagram bio</span>
+              <span className="mono"><i className="dot" aria-hidden="true" /> Public contact</span>
               <h2>{BOOKING_CONTACT.label}</h2>
               <p>
-                Her own Instagram bio lists this contact for features and bookings: Instagram{" "}
+                Contact for features and bookings: Instagram{" "}
                 <strong>{BOOKING_CONTACT.instagramHandle}</strong> or email <strong>{BOOKING_CONTACT.email}</strong>.
               </p>
               <div className="contact-direct__links">
@@ -128,8 +128,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
               </div>
             )}
             <p className="mono contact-form__note" style={{ marginTop: 16 }}>
-              The form uses a honeypot field and a timing check to block automated spam. For features and bookings, use the contact her
-              Instagram bio lists above.
+              The form uses a honeypot field and a timing check to block automated spam. For features and bookings, use the contact above.
             </p>
           </div>
         </div>

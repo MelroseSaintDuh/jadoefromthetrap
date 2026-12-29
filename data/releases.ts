@@ -80,7 +80,7 @@ export const RELEASES: Release[] = [
     links: [{ platform: "Apple Music", url: apple(1635012161) }],
     sourceUrl: apple(1635012161),
     videoSlug: "get-it-and-go",
-    summary: "The first JadoeFromTheTrap single on Apple Music. An official music video followed five days later.",
+    summary: "The first JadoeFromTheTrap single. An official music video followed five days later.",
   },
   {
     slug: "trap-season",
@@ -95,7 +95,7 @@ export const RELEASES: Release[] = [
     artworkUrl: art("Music122/v4/73/f8/05/73f80569-ff4b-81e8-eea0-e14c08a2cb71/artwork.jpg"),
     links: [{ platform: "Apple Music", url: apple(1654986724) }],
     sourceUrl: apple(1654986724),
-    summary: "First released collaboration with Cache Capri. Apple Music credits both artists on the single.",
+    summary: "First released collaboration with Cache Capri. Both artists are credited on the single.",
   },
   {
     slug: "felony",
@@ -185,7 +185,7 @@ export const RELEASES: Release[] = [
       },
     ],
     featured: true,
-    summary: "Single and official music video, both released 7 January 2025. The video is credited to EliShotEm717. Shazam lists Moe as engineer.",
+    summary: "Single and official music video, both released 7 January 2025. The video is credited to EliShotEm717.",
   },
   {
     slug: "bring-yo-friends",
@@ -209,7 +209,7 @@ export const RELEASES: Release[] = [
         sourceUrl: "https://www.shazam.com/song/1805065045/bring-yo-friends-feat-lil-kurr",
       },
     ],
-    summary: "Single with Lil Kurr. The official \"Bring Yo Friend\" video arrived on 21 March 2025. Shazam lists M.A.R Producer (M.A.R) as producer.",
+    summary: "Single with Lil Kurr. The official \"Bring Yo Friend\" video arrived on 21 March 2025.",
   },
   {
     slug: "shot-o-clock",
@@ -341,7 +341,7 @@ export const RELEASES: Release[] = [
       },
     ],
     featured: true,
-    summary: "Single released 23 May 2026. An Okay! mic performance was published on the official YouTube channel on 13 May 2026. Shazam lists Almighty Almighty for production and engineering, and on bass drum.",
+    summary: "Single released 23 May 2026. An Okay! mic performance was published on the official YouTube channel on 13 May 2026.",
   },
   {
     slug: "band-4-band",
@@ -449,7 +449,7 @@ export const FEATURES: FeatureAppearance[] = [
     artworkUrl: art("Music211/v4/3d/3a/09/3d3a09e8-cac5-f83d-6cd3-26f1ad6d3a6d/artwork.jpg"),
     links: [{ platform: "Apple Music", url: "https://music.apple.com/us/album/1853246863" }],
     sourceUrl: "https://music.apple.com/us/album/1853246863",
-    summary: "Vic Taur track from the album Upcoming Industry Plant, crediting SMYKEENO and JadoeFromTheTrap on Apple Music.",
+    summary: "Vic Taur track from the album Upcoming Industry Plant that features SMYKEENO and JadoeFromTheTrap.",
   },
   {
     slug: "presidental",
